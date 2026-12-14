@@ -41,7 +41,64 @@
       overflow-x: hidden;
     }
 
-    /* Toast Notification (Replaces annoying browser alert) */
+    /* Full-Screen Order Success Checkmark Overlay */
+    .success-screen {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 9, 11, 0.96);
+      backdrop-filter: blur(16px);
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transform: translateY(100%);
+      opacity: 0;
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+      pointer-events: none;
+    }
+    .success-screen.active {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .big-check-circle {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10b981 0%, #00d2ff 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 60px rgba(16, 185, 129, 0.6);
+      margin-bottom: 28px;
+      animation: popScale 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    @keyframes popScale {
+      0% { transform: scale(0.3); }
+      100% { transform: scale(1); }
+    }
+    .big-check-svg {
+      width: 85px;
+      height: 85px;
+      stroke: #000;
+      stroke-width: 7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+    }
+    .success-screen.active .big-check-svg {
+      animation: drawCheck 0.7s 0.25s ease forwards;
+    }
+    @keyframes drawCheck {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Toast Notification */
     .toast-banner {
       position: fixed;
       bottom: 24px;
@@ -194,49 +251,26 @@
     .look-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.45); cursor: pointer; }
     .look-dot.active { background: var(--orange); width: 26px; border-radius: 6px; }
 
-    /* Big Category Showcase Boxes (Hoodies & Sweatpants) */
+    /* Big Category Showcase Boxes */
     .section { padding: 45px 5%; max-width: 1400px; margin: auto; }
-    .category-banners {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      margin-bottom: 45px;
-    }
+    .category-banners { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 45px; }
     .cat-box {
-      position: relative;
-      height: 320px;
-      border-radius: 24px;
-      overflow: hidden;
-      cursor: pointer;
-      border: 2px solid var(--border);
-      transition: transform 0.35s ease, border-color 0.35s ease;
+      position: relative; height: 320px; border-radius: 24px; overflow: hidden;
+      cursor: pointer; border: 2px solid var(--border); transition: transform 0.35s ease, border-color 0.35s ease;
     }
     .cat-box:hover { transform: translateY(-6px); border-color: var(--cyan); }
     .cat-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
     .cat-box:hover img { transform: scale(1.08); }
     .cat-box-overlay {
-      position: absolute;
-      inset: 0;
+      position: absolute; inset: 0;
       background: linear-gradient(to top, rgba(0,0,0,0.85) 15%, rgba(0,0,0,0.2) 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 28px;
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 28px;
     }
-    .cat-box-title {
-      font-size: clamp(2rem, 3.5vw, 3rem);
-      font-weight: 900;
-      color: #fff;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
+    .cat-box-title { font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 900; color: #fff; letter-spacing: 2px; text-transform: uppercase; }
     .cat-box-sub { color: var(--cyan); font-weight: 800; font-size: 0.95rem; margin-top: 4px; }
 
     /* Products Grid */
-    .section-header {
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 15px; margin-bottom: 28px;
-    }
+    .section-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 28px; }
     .section-title { font-size: 2rem; font-weight: 900; }
     .filter-tabs { display: flex; gap: 10px; }
     .tab-btn {
@@ -269,10 +303,7 @@
     .product-price { font-size: 1.25rem; font-weight: 900; color: var(--orange); }
 
     /* Right Slide-Over Cart Drawer */
-    .drawer-overlay {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px);
-      z-index: 250; display: none;
-    }
+    .drawer-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); z-index: 250; display: none; }
     .drawer-overlay.open { display: block; }
     .cart-drawer {
       position: fixed; top: 0; right: -440px; width: 100%; max-width: 420px; height: 100vh;
@@ -326,24 +357,10 @@
     .promo-box input { margin: 0; }
     .summary-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.95rem; }
 
-    /* Customer Order Card */
-    .cust-order-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
+    .cust-order-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
 
-    footer {
-      background: var(--surface); border-top: 1px solid var(--border);
-      padding: 50px 5% 25px; margin-top: 60px;
-    }
-    .footer-grid {
-      max-width: 1400px; margin: auto; display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 30px; padding-bottom: 30px; border-bottom: 1px solid var(--border);
-    }
+    footer { background: var(--surface); border-top: 1px solid var(--border); padding: 50px 5% 25px; margin-top: 60px; }
+    .footer-grid { max-width: 1400px; margin: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; padding-bottom: 30px; border-bottom: 1px solid var(--border); }
     .footer-bottom { text-align: center; padding-top: 22px; color: var(--muted); font-weight: 700; font-size: 0.9rem; }
 
     @media (max-width: 850px) {
@@ -353,6 +370,22 @@
   </style>
 </head>
 <body>
+
+  <!-- Full-Screen Order Success Checkmark Overlay -->
+  <div id="orderSuccessScreen" class="success-screen">
+    <div class="big-check-circle">
+      <svg class="big-check-svg" viewBox="0 0 100 100">
+        <polyline points="22,52 42,72 78,30" />
+      </svg>
+    </div>
+    <h1 style="font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900; margin-bottom: 12px; background: var(--accent-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+      ORDER CONFIRMED!
+    </h1>
+    <p style="color: #d4d4d8; font-size: 1.15rem; max-width: 480px; margin-bottom: 30px; line-height: 1.6;">
+      Your AZHYPE order has been received and sent for confirmation. We will reach out to you shortly!
+    </p>
+    <button class="btn-primary" onclick="closeSuccessScreen()">Continue Shopping</button>
+  </div>
 
   <!-- Toast Banner -->
   <div id="toastBanner" class="toast-banner"></div>
@@ -367,24 +400,17 @@
   <!-- Header -->
   <header>
     <a href="#" class="brand-box">
-      <!-- Authentic Custom AZHYPE Skyline Logo Matching Original Artwork -->
       <svg width="54" height="54" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" style="border-radius:50%; flex-shrink:0; box-shadow:0 0 18px rgba(0,210,255,0.35);">
         <circle cx="110" cy="110" r="105" fill="#f3f3f3" stroke="#111" stroke-width="5"/>
         <circle cx="110" cy="110" r="97" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="22 4 50 3"/>
-        <!-- Cyan Skyline Offset -->
         <path d="M35 122 L35 84 L45 84 L45 68 L51 68 L51 90 L64 90 L64 56 L154 56 L154 82 L166 82 L166 72 L174 72 L174 96 L185 96 L185 122 Z" fill="#00d2ff"/>
-        <!-- Black City Skyline -->
         <path d="M38 124 L38 88 L48 88 L48 73 L54 73 L54 94 L68 94 L68 60 L150 60 L150 86 L162 86 L162 76 L170 76 L170 100 L182 100 L182 124 Z" fill="#111"/>
-        <!-- Orange Skyline Highlights -->
         <rect x="48" y="73" width="4" height="10" fill="#ff6b00"/>
         <rect x="150" y="76" width="5" height="10" fill="#ff6b00"/>
-        <!-- Bold Distressed AZ Letters -->
         <path d="M48 122 L80 62 L106 62 L106 122 L88 122 L88 107 L70 107 L64 122 Z M78 93 L88 93 L88 76 Z" fill="#ffffff" stroke="#111" stroke-width="4.5"/>
         <path d="M110 62 L168 62 L168 77 L134 107 L168 107 L168 122 L108 122 L108 107 L142 77 L110 77 Z" fill="#ffffff" stroke="#111" stroke-width="4.5"/>
-        <!-- Slash Distress Line across AZ -->
         <line x1="65" y1="90" x2="105" y2="112" stroke="#111" stroke-width="3.5"/>
         <line x1="120" y1="62" x2="145" y2="95" stroke="#111" stroke-width="3"/>
-        <!-- Bold HYPE with Orange Drop Shadow -->
         <text x="113" y="162" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-weight="900" font-size="40" fill="#ff6b00" letter-spacing="3">HYPE</text>
         <text x="109" y="159" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-weight="900" font-size="40" fill="#111111" letter-spacing="3">HYPE</text>
       </svg>
@@ -423,7 +449,7 @@
     </div>
   </section>
 
-  <!-- Big Category Boxes (Hoodies & Sweatpants) -->
+  <!-- Big Category Boxes -->
   <section class="section" id="categories" style="padding-bottom: 10px;">
     <div class="category-banners">
       <div class="cat-box" onclick="selectCategoryAndScroll('Hoodies')">
@@ -510,12 +536,11 @@
     </div>
   </aside>
 
-  <!-- Customer Account & Order History Modal (With Cancel Order) -->
+  <!-- Customer Account & Order History Modal -->
   <div class="modal-backdrop" id="accountModal">
     <div class="modal-box" style="max-width: 680px;">
       <button class="close-modal" onclick="closeModal('accountModal')">✕</button>
 
-      <!-- Auth View (When logged out) -->
       <div id="custAuthBox">
         <h2 style="font-size: 1.6rem; font-weight: 900; margin-bottom: 8px;">Customer Account</h2>
         <p style="color: var(--muted); margin-bottom: 16px; font-size: 0.9rem;">Sign in or create an account to track and cancel your AZHYPE orders.</p>
@@ -531,7 +556,6 @@
         </form>
       </div>
 
-      <!-- Orders History View (When logged in) -->
       <div id="custOrdersBox" style="display:none;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; padding-right:36px;">
           <div>
@@ -605,7 +629,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, onValue, push, set, update, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, onValue, push, set, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
     import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const firebaseConfig = {
@@ -617,6 +641,8 @@
       messagingSenderId: "220238808078",
       appId: "1:220238808078:web:1d7ad19b54e7b16eb9685f"
     };
+
+    const WEB3FORMS_ACCESS_KEY = "86fe2df8-c208-4ae1-93a3-86aab6c86952";
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
@@ -639,6 +665,10 @@
       t.classList.add('show');
       setTimeout(() => t.classList.remove('show'), 3800);
     }
+
+    window.closeSuccessScreen = () => {
+      document.getElementById('orderSuccessScreen').classList.remove('active');
+    };
 
     const i18n = {
       en: {
@@ -736,7 +766,6 @@
       renderProducts();
     });
 
-    // Customer Auth & Order History
     onAuthStateChanged(auth, (user) => {
       currentCustomer = user;
       if (user) {
@@ -779,7 +808,6 @@
       showToast('Logged out.');
     };
 
-    // Firebase Realtime Data
     onValue(ref(db, 'products'), (snapshot) => {
       const data = snapshot.val();
       allProducts = data ? Object.entries(data).map(([id, val]) => ({ id, ...val })) : [];
@@ -802,7 +830,6 @@
       renderCustomerOrders();
     });
 
-    // Render Customer's Own Orders with Cancel Button
     function renderCustomerOrders() {
       if (!currentCustomer) return;
       const container = document.getElementById('custOrdersList');
@@ -835,7 +862,6 @@
       if (!order || order.status !== 'Pending') return;
       await update(ref(db, `orders/${orderId}`), { status: 'Cancelled' });
 
-      // Restore stock quantities back to inventory
       for (const item of (order.items || [])) {
         const prod = allProducts.find(p => p.id === item.id);
         if (prod) {
@@ -845,7 +871,6 @@
       showToast('Order cancelled and stock restored.');
     };
 
-    // Shop The Look Slider
     function renderOutfits() {
       const container = document.getElementById('lookSlidesContainer');
       const dots = document.getElementById('lookDots');
@@ -907,7 +932,6 @@
       }
     }, 4800);
 
-    // Big Category Banners Click -> Filter & Smooth Scroll
     window.selectCategoryAndScroll = (cat) => {
       currentCategory = cat;
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-cat') === cat));
@@ -1012,7 +1036,6 @@
       el.classList.add('selected');
     };
 
-    // Strict Stock Limit Enforcement
     window.addProductToCart = (id) => {
       const p = allProducts.find(item => item.id === id);
       if (!p) return;
@@ -1146,7 +1169,7 @@
 
     window.closeModal = (id) => document.getElementById(id).classList.remove('open');
 
-    // Submit Order: Saves to Firebase, Deducts Stock, Clears Cart Immediately, Sends Email
+    // Submit Order -> Saves to Firebase + Triggers Big Animated Checkmark + Sends Email via Web3Forms
     document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('confirmOrderBtn');
@@ -1168,7 +1191,6 @@
       const orderItemsCopy = [...cart];
 
       try {
-        // 1. Save Order to Firebase
         await set(push(ref(db, 'orders')), {
           customerUid: currentCustomer ? currentCustomer.uid : 'guest',
           customerEmail: currentCustomer ? currentCustomer.email : '',
@@ -1184,7 +1206,6 @@
           createdAt: new Date().toISOString()
         });
 
-        // 2. Deduct Stock in Firebase
         for (const item of orderItemsCopy) {
           const prod = allProducts.find(p => p.id === item.id);
           if (prod) {
@@ -1193,29 +1214,25 @@
           }
         }
 
-        // 3. Clear Cart & Close Checkout IMMEDIATELY so it never hangs!
         cart = [];
         appliedPromo = null;
         saveCart();
         e.target.reset();
         closeModal('checkoutModal');
-        showToast('✅ Order Confirmed! Thank you for shopping with AZHYPE.');
 
-        // 4. Send Instant Email Notification in Background via FormData
-        const fd = new FormData();
-        fd.append('_subject', `🔥 New AZHYPE Order Waiting for Confirmation - ${customerName}`);
-        fd.append('_captcha', 'false');
-        fd.append('Message', `An order is waiting for confirmation from ${customerName}`);
-        fd.append('Customer_Name', customerName);
-        fd.append('Phone_Number', customerPhone);
-        fd.append('Delivery_Address', customerAddress);
-        fd.append('Order_Items', orderItemsCopy.map(i => `${i.name} [${i.nickname}] (${i.size}) - ${i.price} EGP`).join(' | '));
-        fd.append('Total_Amount', `${total} EGP`);
-        fd.append('Notes', customerNotes || 'None');
+        // Trigger Full-Screen Big Animated Checkmark
+        document.getElementById('orderSuccessScreen').classList.add('active');
 
-        fetch('https://formsubmit.co/ajax/ali.khaled.lolitos@gmail.com', {
-          method: 'POST',
-          body: fd
+        // Send Email Notification via Web3Forms
+        fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: `🔥 New AZHYPE Order Waiting for Confirmation - ${customerName}`,
+            from_name: "AZHYPE Store",
+            message: `An order is waiting for confirmation from ${customerName}\nPhone: ${customerPhone}\nAddress: ${customerAddress}\nItems: ${orderItemsCopy.map(i => `${i.name} [${i.nickname}] (${i.size})`).join(', ')}\nTotal: ${total} EGP\nNotes: ${customerNotes || 'None'}`
+          })
         }).catch(() => {});
 
       } catch (err) {
