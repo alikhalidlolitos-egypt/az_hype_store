@@ -17,6 +17,7 @@
       --cyan: #00d2ff;
       --orange: #ff6b00;
       --green: #10b981;
+      --red: #ef4444;
       --accent-grad: linear-gradient(135deg, #00d2ff 0%, #ff6b00 100%);
       --shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
     }
@@ -40,7 +41,25 @@
       overflow-x: hidden;
     }
 
-    /* Flashy Top Ticker */
+    /* Toast Notification (Replaces annoying browser alert) */
+    .toast-banner {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      background: var(--surface);
+      border: 2px solid var(--cyan);
+      color: var(--text);
+      padding: 14px 26px;
+      border-radius: 16px;
+      font-weight: 800;
+      z-index: 9999;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .toast-banner.show { transform: translateX(-50%) translateY(0); }
+
+    /* Top Ticker */
     .marquee-bar {
       background: var(--accent-grad);
       color: #000;
@@ -51,45 +70,26 @@
       white-space: nowrap;
       letter-spacing: 1px;
     }
-    .marquee-track {
-      display: inline-block;
-      animation: marquee 22s linear infinite;
-    }
-    @keyframes marquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
+    .marquee-track { display: inline-block; animation: marquee 22s linear infinite; }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
     /* Navbar */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(18, 18, 22, 0.85);
+      background: rgba(18, 18, 22, 0.88);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 5%;
+      padding: 10px 5%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 15px;
-    }
-    [data-theme="light"] header { background: rgba(255, 255, 255, 0.88); }
-
-    .brand-box {
-      display: flex;
-      align-items: center;
       gap: 12px;
-      text-decoration: none;
-      color: var(--text);
     }
-    .az-logo-svg {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      box-shadow: 0 0 18px rgba(0, 210, 255, 0.35);
-      flex-shrink: 0;
-    }
+    [data-theme="light"] header { background: rgba(255, 255, 255, 0.9); }
+
+    .brand-box { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
     .brand-title {
       font-size: 1.55rem;
       font-weight: 900;
@@ -99,17 +99,11 @@
       -webkit-text-fill-color: transparent;
     }
 
-    nav { display: flex; gap: 22px; align-items: center; }
-    nav a {
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.95rem;
-      transition: color 0.2s;
-    }
+    nav { display: flex; gap: 20px; align-items: center; }
+    nav a { color: var(--text); text-decoration: none; font-weight: 700; font-size: 0.95rem; transition: color 0.2s; }
     nav a:hover { color: var(--cyan); }
 
-    .controls { display: flex; align-items: center; gap: 10px; }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .btn-pill {
       background: var(--surface-2);
       color: var(--text);
@@ -119,20 +113,15 @@
       cursor: pointer;
       font-weight: 700;
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       transition: all 0.2s;
     }
     .btn-pill:hover { border-color: var(--cyan); transform: translateY(-2px); }
-    .cart-btn {
-      background: var(--accent-grad);
-      color: #000;
-      border: none;
-      font-weight: 900;
-    }
+    .cart-btn { background: var(--accent-grad); color: #000; border: none; font-weight: 900; }
 
     /* Hero & Moving Model Showcase */
     .hero-section {
-      padding: 45px 5%;
+      padding: 40px 5%;
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
       gap: 35px;
@@ -151,24 +140,10 @@
       font-size: 0.85rem;
       margin-bottom: 16px;
     }
-    .hero-title {
-      font-size: clamp(2.4rem, 5vw, 4.2rem);
-      font-weight: 900;
-      line-height: 1.08;
-      margin-bottom: 16px;
-    }
-    .hero-title span {
-      background: var(--accent-grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero-desc {
-      color: var(--muted);
-      font-size: 1.05rem;
-      line-height: 1.6;
-      margin-bottom: 26px;
-      max-width: 520px;
-    }
+    .hero-title { font-size: clamp(2.3rem, 4.8vw, 4rem); font-weight: 900; line-height: 1.08; margin-bottom: 16px; }
+    .hero-title span { background: var(--accent-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-desc { color: var(--muted); font-size: 1.05rem; line-height: 1.6; margin-bottom: 26px; max-width: 520px; }
+
     .btn-primary {
       background: var(--accent-grad);
       color: #000;
@@ -181,10 +156,8 @@
       transition: transform 0.2s, box-shadow 0.2s;
       font-family: inherit;
     }
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 25px rgba(255, 107, 0, 0.35);
-    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(255, 107, 0, 0.35); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 
     /* Interactive Moving Model Slider */
     .lookbook-card {
@@ -196,150 +169,99 @@
       box-shadow: var(--shadow);
       height: 540px;
     }
-    .look-slide {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transition: opacity 0.8s ease;
-      pointer-events: none;
-    }
+    .look-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease; pointer-events: none; }
     .look-slide.active { opacity: 1; pointer-events: auto; }
-    .look-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      animation: modelSway 7s ease-in-out infinite alternate;
-    }
-    @keyframes modelSway {
-      0% { transform: scale(1) translateX(0px); }
-      100% { transform: scale(1.06) translateX(-8px); }
-    }
+    .look-slide img { width: 100%; height: 100%; object-fit: cover; animation: modelSway 7s ease-in-out infinite alternate; }
+    @keyframes modelSway { 0% { transform: scale(1) translateX(0px); } 100% { transform: scale(1.06) translateX(-8px); } }
     .look-overlay {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      padding: 22px;
+      position: absolute; bottom: 0; left: 0; right: 0; padding: 22px;
       background: linear-gradient(to top, rgba(0,0,0,0.92), transparent);
-      color: #fff;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 12px;
+      color: #fff; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;
     }
-    /* Clickable Blue Hotspot */
     .hotspot {
-      position: absolute;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--cyan);
-      border: 3px solid #fff;
-      cursor: pointer;
-      z-index: 15;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #000;
-      font-weight: 900;
-      font-size: 16px;
-      box-shadow: 0 0 0 0 rgba(0, 210, 255, 0.85);
-      animation: pulse 1.8s infinite;
-      transition: transform 0.2s;
+      position: absolute; width: 34px; height: 34px; border-radius: 50%;
+      background: var(--cyan); border: 3px solid #fff; cursor: pointer; z-index: 15;
+      display: flex; align-items: center; justify-content: center;
+      color: #000; font-weight: 900; font-size: 16px;
+      box-shadow: 0 0 0 0 rgba(0, 210, 255, 0.85); animation: pulse 1.8s infinite;
     }
-    .hotspot:hover { transform: scale(1.2); }
     @keyframes pulse {
       0% { box-shadow: 0 0 0 0 rgba(0, 210, 255, 0.85); }
       70% { box-shadow: 0 0 0 16px rgba(0, 210, 255, 0); }
       100% { box-shadow: 0 0 0 0 rgba(0, 210, 255, 0); }
     }
-    .look-dots {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      display: flex;
-      gap: 8px;
-      z-index: 20;
-    }
-    .look-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.45);
-      cursor: pointer;
-    }
+    .look-dots { position: absolute; top: 16px; right: 16px; display: flex; gap: 8px; z-index: 20; }
+    .look-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.45); cursor: pointer; }
     .look-dot.active { background: var(--orange); width: 26px; border-radius: 6px; }
 
-    /* Products Grid */
-    .section { padding: 50px 5%; max-width: 1400px; margin: auto; }
-    .section-header {
+    /* Big Category Showcase Boxes (Hoodies & Sweatpants) */
+    .section { padding: 45px 5%; max-width: 1400px; margin: auto; }
+    .category-banners {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 45px;
+    }
+    .cat-box {
+      position: relative;
+      height: 320px;
+      border-radius: 24px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 2px solid var(--border);
+      transition: transform 0.35s ease, border-color 0.35s ease;
+    }
+    .cat-box:hover { transform: translateY(-6px); border-color: var(--cyan); }
+    .cat-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .cat-box:hover img { transform: scale(1.08); }
+    .cat-box-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 15%, rgba(0,0,0,0.2) 100%);
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-      margin-bottom: 30px;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+    }
+    .cat-box-title {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .cat-box-sub { color: var(--cyan); font-weight: 800; font-size: 0.95rem; margin-top: 4px; }
+
+    /* Products Grid */
+    .section-header {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 15px; margin-bottom: 28px;
     }
     .section-title { font-size: 2rem; font-weight: 900; }
     .filter-tabs { display: flex; gap: 10px; }
     .tab-btn {
-      padding: 10px 20px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
+      padding: 10px 20px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-weight: 700; cursor: pointer; font-family: inherit;
     }
     .tab-btn.active { background: var(--accent-grad); color: #000; border-color: transparent; }
 
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 24px;
-    }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
     .product-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-      transition: transform 0.3s, border-color 0.3s;
-      display: flex;
-      flex-direction: column;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      overflow: hidden; transition: transform 0.3s, border-color 0.3s; display: flex; flex-direction: column;
     }
     .product-card:hover { transform: translateY(-6px); border-color: var(--cyan); }
-    .product-img-wrap {
-      position: relative;
-      height: 310px;
-      background: var(--surface-2);
-      overflow: hidden;
-      cursor: pointer;
-    }
+    .product-img-wrap { position: relative; height: 310px; background: var(--surface-2); overflow: hidden; cursor: pointer; }
     .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
     .product-card:hover .product-img-wrap img { transform: scale(1.07); }
     .nickname-tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(0, 0, 0, 0.85);
-      color: var(--cyan);
-      border: 1px solid var(--cyan);
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 800;
+      position: absolute; top: 12px; left: 12px; background: rgba(0, 0, 0, 0.85);
+      color: var(--cyan); border: 1px solid var(--cyan); padding: 4px 10px;
+      border-radius: 8px; font-size: 0.78rem; font-weight: 800;
     }
     .stock-tag {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: rgba(255, 107, 0, 0.92);
-      color: #000;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 0.75rem;
-      font-weight: 800;
+      position: absolute; top: 12px; right: 12px; background: rgba(255, 107, 0, 0.92);
+      color: #000; padding: 4px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 800;
     }
     .product-info { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
     .product-cat { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
@@ -348,91 +270,38 @@
 
     /* Right Slide-Over Cart Drawer */
     .drawer-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.7);
-      backdrop-filter: blur(5px);
-      z-index: 250;
-      display: none;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px);
+      z-index: 250; display: none;
     }
     .drawer-overlay.open { display: block; }
     .cart-drawer {
-      position: fixed;
-      top: 0;
-      right: -440px;
-      width: 100%;
-      max-width: 420px;
-      height: 100vh;
-      background: var(--surface);
-      border-left: 1px solid var(--border);
-      z-index: 260;
-      display: flex;
-      flex-direction: column;
-      padding: 24px;
-      transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: -20px 0 50px rgba(0,0,0,0.6);
+      position: fixed; top: 0; right: -440px; width: 100%; max-width: 420px; height: 100vh;
+      background: var(--surface); border-left: 1px solid var(--border); z-index: 260;
+      display: flex; flex-direction: column; padding: 24px;
+      transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: -20px 0 50px rgba(0,0,0,0.6);
     }
     .cart-drawer.open { right: 0; }
-    .drawer-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-    }
-    .drawer-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px 0;
-    }
-    .drawer-footer {
-      border-top: 1px solid var(--border);
-      padding-top: 16px;
-    }
+    .drawer-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 16px 0; }
+    .drawer-footer { border-top: 1px solid var(--border); padding-top: 16px; }
 
-    /* Modals (Product Details & Dedicated Checkout Page Modal) */
+    /* Modals */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.8);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 300;
-      padding: 20px;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.82); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; z-index: 300; padding: 20px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      max-width: 860px;
-      width: 100%;
-      max-height: 92vh;
-      overflow-y: auto;
-      padding: 28px;
-      position: relative;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+      max-width: 860px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 28px; position: relative;
     }
     .close-modal {
-      position: absolute;
-      top: 18px;
-      right: 18px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-weight: 900;
+      position: absolute; top: 18px; right: 18px; background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-weight: 900;
     }
     .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
     .gallery-thumbs { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; }
-    .gallery-thumbs img {
-      width: 60px; height: 60px; object-fit: cover; border-radius: 10px;
-      cursor: pointer; border: 2px solid transparent;
-    }
+    .gallery-thumbs img { width: 60px; height: 60px; object-fit: cover; border-radius: 10px; cursor: pointer; border: 2px solid transparent; }
     .gallery-thumbs img.active { border-color: var(--cyan); }
 
     .size-chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
@@ -453,42 +322,42 @@
       color: var(--text); font-family: inherit; margin-top: 6px; margin-bottom: 12px;
     }
 
-    .promo-box {
-      display: flex;
-      gap: 8px;
-      margin: 12px 0;
-    }
+    .promo-box { display: flex; gap: 8px; margin: 12px 0; }
     .promo-box input { margin: 0; }
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 8px;
-      font-size: 0.95rem;
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.95rem; }
+
+    /* Customer Order Card */
+    .cust-order-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
     }
 
-    /* Footer */
     footer {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 50px 5% 25px;
-      margin-top: 60px;
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 50px 5% 25px; margin-top: 60px;
     }
     .footer-grid {
-      max-width: 1400px; margin: auto;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      max-width: 1400px; margin: auto; display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 30px; padding-bottom: 30px; border-bottom: 1px solid var(--border);
     }
     .footer-bottom { text-align: center; padding-top: 22px; color: var(--muted); font-weight: 700; font-size: 0.9rem; }
 
     @media (max-width: 850px) {
-      .hero-section, .modal-grid { grid-template-columns: 1fr; }
+      .hero-section, .modal-grid, .category-banners { grid-template-columns: 1fr; }
       nav { display: none; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Flashy Marquee -->
+  <!-- Toast Banner -->
+  <div id="toastBanner" class="toast-banner"></div>
+
+  <!-- Top Marquee -->
   <div class="marquee-bar">
     <div class="marquee-track">
       AZHYPE WINTER COLLECTION 2027 • LIMITED STREETWEAR DROPS • HOODIES & SWEATPANTS • FAST DELIVERY • AZHYPE WINTER COLLECTION 2027 • LIMITED STREETWEAR DROPS • HOODIES & SWEATPANTS • FAST DELIVERY •
@@ -498,37 +367,46 @@
   <!-- Header -->
   <header>
     <a href="#" class="brand-box">
-      <!-- Embedded Custom AZHYPE Official SVG Logo -->
-      <svg class="az-logo-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="100" cy="100" r="96" fill="#f2f2f2" stroke="#111" stroke-width="6"/>
-        <circle cx="100" cy="100" r="88" fill="none" stroke="#111" stroke-width="2.5" stroke-dasharray="18 4 45 3"/>
-        <!-- City Skyline -->
-        <path d="M28 112 L28 75 L38 75 L38 60 L44 60 L44 82 L55 82 L55 52 L142 52 L142 75 L154 75 L154 65 L162 65 L162 88 L172 88 L172 112 Z" fill="#00d2ff"/>
-        <path d="M30 114 L30 78 L40 78 L40 64 L46 64 L46 85 L58 85 L58 56 L138 56 L138 78 L150 78 L150 68 L158 68 L158 90 L170 90 L170 114 Z" fill="#111"/>
-        <!-- AZ Bold Letters -->
-        <path d="M44 112 L72 56 L96 56 L96 112 L79 112 L79 99 L63 99 L58 112 Z M70 86 L79 86 L79 70 Z" fill="#fff" stroke="#111" stroke-width="4"/>
-        <path d="M100 56 L152 56 L152 70 L122 98 L152 98 L152 112 L98 112 L98 98 L128 70 L100 70 Z" fill="#fff" stroke="#111" stroke-width="4"/>
-        <!-- HYPE Text -->
-        <text x="100" y="146" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="34" fill="#ff6b00" letter-spacing="2">HYPE</text>
-        <text x="98" y="144" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="34" fill="#111" letter-spacing="2">HYPE</text>
+      <!-- Authentic Custom AZHYPE Skyline Logo Matching Original Artwork -->
+      <svg width="54" height="54" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" style="border-radius:50%; flex-shrink:0; box-shadow:0 0 18px rgba(0,210,255,0.35);">
+        <circle cx="110" cy="110" r="105" fill="#f3f3f3" stroke="#111" stroke-width="5"/>
+        <circle cx="110" cy="110" r="97" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="22 4 50 3"/>
+        <!-- Cyan Skyline Offset -->
+        <path d="M35 122 L35 84 L45 84 L45 68 L51 68 L51 90 L64 90 L64 56 L154 56 L154 82 L166 82 L166 72 L174 72 L174 96 L185 96 L185 122 Z" fill="#00d2ff"/>
+        <!-- Black City Skyline -->
+        <path d="M38 124 L38 88 L48 88 L48 73 L54 73 L54 94 L68 94 L68 60 L150 60 L150 86 L162 86 L162 76 L170 76 L170 100 L182 100 L182 124 Z" fill="#111"/>
+        <!-- Orange Skyline Highlights -->
+        <rect x="48" y="73" width="4" height="10" fill="#ff6b00"/>
+        <rect x="150" y="76" width="5" height="10" fill="#ff6b00"/>
+        <!-- Bold Distressed AZ Letters -->
+        <path d="M48 122 L80 62 L106 62 L106 122 L88 122 L88 107 L70 107 L64 122 Z M78 93 L88 93 L88 76 Z" fill="#ffffff" stroke="#111" stroke-width="4.5"/>
+        <path d="M110 62 L168 62 L168 77 L134 107 L168 107 L168 122 L108 122 L108 107 L142 77 L110 77 Z" fill="#ffffff" stroke="#111" stroke-width="4.5"/>
+        <!-- Slash Distress Line across AZ -->
+        <line x1="65" y1="90" x2="105" y2="112" stroke="#111" stroke-width="3.5"/>
+        <line x1="120" y1="62" x2="145" y2="95" stroke="#111" stroke-width="3"/>
+        <!-- Bold HYPE with Orange Drop Shadow -->
+        <text x="113" y="162" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-weight="900" font-size="40" fill="#ff6b00" letter-spacing="3">HYPE</text>
+        <text x="109" y="159" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-weight="900" font-size="40" fill="#111111" letter-spacing="3">HYPE</text>
       </svg>
       <span class="brand-title">AZHYPE</span>
     </a>
 
     <nav>
       <a href="#lookbook" data-i18n="nav_lookbook">Shop The Look</a>
+      <a href="#categories" data-i18n="nav_categories">Categories</a>
       <a href="#products" data-i18n="nav_collection">Collection</a>
       <a href="#contact" data-i18n="nav_contact">Contact Us</a>
     </nav>
 
     <div class="controls">
+      <button class="btn-pill" id="accountBtn" onclick="openAccountModal()">👤 <span id="accountBtnText">My Orders</span></button>
       <button class="btn-pill" id="themeToggle">☀️ / 🌙</button>
       <button class="btn-pill" id="langToggle">العربية</button>
       <button class="btn-pill cart-btn" id="openDrawerBtn">🛒 <span id="cartCount">0</span></button>
     </div>
   </header>
 
-  <!-- Hero + Interactive Moving Model (Shop the Look) -->
+  <!-- Hero + Moving Model Slider -->
   <section class="hero-section" id="lookbook">
     <div>
       <span class="hero-badge" data-i18n="hero_badge">NEW SEASON DROP • 2027</span>
@@ -536,13 +414,33 @@
       <p class="hero-desc" data-i18n="hero_desc">
         Heavyweight hoodies and precision-cut sweatpants engineered for bold everyday movement. Click the glowing blue dots on the model to inspect or cop the exact piece.
       </p>
-      <a href="#products"><button class="btn-primary" data-i18n="shop_now">Explore Collection</button></a>
+      <a href="#categories"><button class="btn-primary" data-i18n="shop_now">Explore Collection</button></a>
     </div>
 
-    <!-- Animated Model Slider -->
     <div class="lookbook-card" id="lookbookSlider">
       <div class="look-dots" id="lookDots"></div>
       <div id="lookSlidesContainer"></div>
+    </div>
+  </section>
+
+  <!-- Big Category Boxes (Hoodies & Sweatpants) -->
+  <section class="section" id="categories" style="padding-bottom: 10px;">
+    <div class="category-banners">
+      <div class="cat-box" onclick="selectCategoryAndScroll('Hoodies')">
+        <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1000&q=85" alt="AZHYPE Hoodies" />
+        <div class="cat-box-overlay">
+          <h2 class="cat-box-title" data-i18n="box_hoodies">HOODIES</h2>
+          <span class="cat-box-sub" data-i18n="box_hoodies_sub">Heavyweight 450 GSM Streetwear Drops →</span>
+        </div>
+      </div>
+
+      <div class="cat-box" onclick="selectCategoryAndScroll('Sweatpants')">
+        <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=1000&q=85" alt="AZHYPE Sweatpants" />
+        <div class="cat-box-overlay">
+          <h2 class="cat-box-title" data-i18n="box_sweatpants">SWEATPANTS</h2>
+          <span class="cat-box-sub" data-i18n="box_sweatpants_sub">Relaxed & Stacked Street Cuts →</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -567,12 +465,6 @@
     <div class="footer-grid">
       <div>
         <div class="brand-box" style="margin-bottom: 12px;">
-          <svg class="az-logo-svg" style="width:44px; height:44px;" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="100" cy="100" r="96" fill="#f2f2f2" stroke="#111" stroke-width="6"/>
-            <path d="M30 114 L30 78 L58 56 L138 56 L170 90 L170 114 Z" fill="#111"/>
-            <text x="100" y="105" text-anchor="middle" font-family="Arial Black" font-weight="900" font-size="48" fill="#fff">AZ</text>
-            <text x="100" y="145" text-anchor="middle" font-family="Arial Black" font-weight="900" font-size="32" fill="#ff6b00">HYPE</text>
-          </svg>
           <span class="brand-title">AZHYPE</span>
         </div>
         <p style="color: var(--muted); line-height: 1.6;" data-i18n="footer_about">
@@ -583,6 +475,7 @@
       <div>
         <h3 style="margin-bottom: 12px;" data-i18n="footer_links">Quick Links</h3>
         <p style="margin-bottom: 8px;"><a href="#lookbook" style="color: var(--muted); text-decoration: none;" data-i18n="nav_lookbook">Shop The Look</a></p>
+        <p style="margin-bottom: 8px;"><a href="#categories" style="color: var(--muted); text-decoration: none;" data-i18n="nav_categories">Categories</a></p>
         <p style="margin-bottom: 8px;"><a href="#products" style="color: var(--muted); text-decoration: none;" data-i18n="nav_collection">Collection</a></p>
       </div>
 
@@ -617,14 +510,48 @@
     </div>
   </aside>
 
-  <!-- Dedicated Checkout Modal (With Promo Code System) -->
+  <!-- Customer Account & Order History Modal (With Cancel Order) -->
+  <div class="modal-backdrop" id="accountModal">
+    <div class="modal-box" style="max-width: 680px;">
+      <button class="close-modal" onclick="closeModal('accountModal')">✕</button>
+
+      <!-- Auth View (When logged out) -->
+      <div id="custAuthBox">
+        <h2 style="font-size: 1.6rem; font-weight: 900; margin-bottom: 8px;">Customer Account</h2>
+        <p style="color: var(--muted); margin-bottom: 16px; font-size: 0.9rem;">Sign in or create an account to track and cancel your AZHYPE orders.</p>
+        <form id="custAuthForm">
+          <label>Email</label>
+          <input type="email" id="custAuthEmail" required placeholder="you@example.com" />
+          <label>Password</label>
+          <input type="password" id="custAuthPass" required placeholder="••••••••" minlength="6" />
+          <div style="display:flex; gap:10px; margin-top:8px;">
+            <button type="submit" class="btn-primary" style="flex:1;" onclick="window.authMode='login'">Sign In</button>
+            <button type="submit" class="btn-pill" style="flex:1; border-color:var(--cyan);" onclick="window.authMode='register'">Create Account</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Orders History View (When logged in) -->
+      <div id="custOrdersBox" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; padding-right:36px;">
+          <div>
+            <h2 style="font-size: 1.5rem; font-weight: 900;">My Orders</h2>
+            <span id="loggedCustEmail" style="font-size: 0.85rem; color: var(--cyan);"></span>
+          </div>
+          <button class="btn-pill" style="color: var(--red);" onclick="customerLogout()">Logout</button>
+        </div>
+        <div id="custOrdersList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Checkout Modal -->
   <div class="modal-backdrop" id="checkoutModal">
     <div class="modal-box">
       <button class="close-modal" onclick="closeModal('checkoutModal')">✕</button>
       <h2 style="font-size: 1.8rem; font-weight: 900; margin-bottom: 18px;" data-i18n="checkout_heading">Checkout</h2>
 
       <div class="modal-grid">
-        <!-- Customer Form -->
         <form id="checkoutForm">
           <label data-i18n="form_name">Full Name</label>
           <input type="text" id="custName" required placeholder="e.g. Omar Ahmed" />
@@ -643,13 +570,11 @@
           </button>
         </form>
 
-        <!-- Order Summary & Promo Code -->
         <div style="background: var(--surface-2); padding: 20px; border-radius: 18px; border: 1px solid var(--border); display:flex; flex-direction:column; justify-content:space-between;">
           <div>
             <h3 style="margin-bottom: 12px;" data-i18n="order_summary">Order Summary</h3>
             <div id="checkoutItemsList" style="max-height: 200px; overflow-y: auto; margin-bottom: 14px;"></div>
 
-            <!-- Promo Code Input -->
             <label style="font-size: 0.85rem; font-weight: 800;" data-i18n="promo_label">Have a Promo Code?</label>
             <div class="promo-box">
               <input type="text" id="promoCodeInput" placeholder="e.g. HYPE20" style="text-transform: uppercase;" />
@@ -659,17 +584,10 @@
           </div>
 
           <div style="border-top: 1px solid var(--border); padding-top: 12px;">
-            <div class="summary-row">
-              <span>Subtotal:</span>
-              <span id="coSubtotal">0 EGP</span>
-            </div>
-            <div class="summary-row" style="color: var(--green);">
-              <span>Promo Discount:</span>
-              <span id="coDiscount">- 0 EGP</span>
-            </div>
+            <div class="summary-row"><span>Subtotal:</span><span id="coSubtotal">0 EGP</span></div>
+            <div class="summary-row" style="color: var(--green);"><span>Promo Discount:</span><span id="coDiscount">- 0 EGP</span></div>
             <div class="summary-row" style="font-size: 1.3rem; font-weight: 900; color: var(--orange); margin-top: 8px;">
-              <span>Total:</span>
-              <span id="coFinalTotal">0 EGP</span>
+              <span>Total:</span><span id="coFinalTotal">0 EGP</span>
             </div>
           </div>
         </div>
@@ -685,10 +603,10 @@
     </div>
   </div>
 
-  <!-- Firebase & Storefront Logic -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, onValue, push, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, onValue, push, set, update, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyATuv0YG7zOlJYbZCFJWpeN84an-eJaCFQ",
@@ -702,25 +620,40 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
+    const auth = getAuth(app);
 
     let allProducts = [];
     let allOutfits = [];
+    let allOrders = [];
     let activePromoCodes = {};
     let appliedPromo = null;
     let currentCategory = 'all';
     let cart = JSON.parse(localStorage.getItem('azhype_cart') || '[]');
     let currentLang = 'en';
     let slideIndex = 0;
+    let currentCustomer = null;
+
+    function showToast(msg) {
+      const t = document.getElementById('toastBanner');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3800);
+    }
 
     const i18n = {
       en: {
         nav_lookbook: "Shop The Look",
+        nav_categories: "Categories",
         nav_collection: "Collection",
         nav_contact: "Contact Us",
         hero_badge: "NEW SEASON DROP • 2027",
         hero_title: "DEFINE YOUR <span>STREET</span> IDENTITY.",
         hero_desc: "Heavyweight hoodies and precision-cut sweatpants engineered for bold everyday movement. Click the glowing blue dots on the model to inspect or cop the exact piece.",
         shop_now: "Explore Collection",
+        box_hoodies: "HOODIES",
+        box_hoodies_sub: "Heavyweight 450 GSM Streetwear Drops →",
+        box_sweatpants: "SWEATPANTS",
+        box_sweatpants_sub: "Relaxed & Stacked Street Cuts →",
         collection_title: "Featured Drops",
         cat_all: "All",
         cat_hoodies: "Hoodies",
@@ -748,12 +681,17 @@
       },
       ar: {
         nav_lookbook: "تسوق الطقم الكامل",
+        nav_categories: "الأقسام",
         nav_collection: "الكولكشن",
         nav_contact: "تواصل معنا",
         hero_badge: "كولكشن الموسم الجديد • 2027",
         hero_title: "اصنع <span>ستايلك</span> الخاص.",
         hero_desc: "هوديز بخامات ثقيلة وسويت بانتس بقصّات عصرية مصممة للحركة اليومية الجريئة. اضغط على النقطة الزرقاء على الموديل لرؤية تفاصيل القطعة.",
         shop_now: "استكشف الكولكشن",
+        box_hoodies: "هوديز (HOODIES)",
+        box_hoodies_sub: "خامات ثقيلة 450 جرام وتصميمات عصرية ←",
+        box_sweatpants: "سويت بانتس (SWEATPANTS)",
+        box_sweatpants_sub: "قصّات مريحة وستريت وير ←",
         collection_title: "أحدث القطع",
         cat_all: "الكل",
         cat_hoodies: "هوديز",
@@ -781,7 +719,6 @@
       }
     };
 
-    // Theme & Language
     document.getElementById('themeToggle').addEventListener('click', () => {
       const html = document.documentElement;
       html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
@@ -799,7 +736,50 @@
       renderProducts();
     });
 
-    // Firebase Realtime Listeners
+    // Customer Auth & Order History
+    onAuthStateChanged(auth, (user) => {
+      currentCustomer = user;
+      if (user) {
+        document.getElementById('accountBtnText').textContent = 'My Orders';
+        document.getElementById('custAuthBox').style.display = 'none';
+        document.getElementById('custOrdersBox').style.display = 'block';
+        document.getElementById('loggedCustEmail').textContent = user.email;
+        renderCustomerOrders();
+      } else {
+        document.getElementById('accountBtnText').textContent = 'Sign In / Orders';
+        document.getElementById('custAuthBox').style.display = 'block';
+        document.getElementById('custOrdersBox').style.display = 'none';
+      }
+    });
+
+    window.openAccountModal = () => {
+      renderCustomerOrders();
+      document.getElementById('accountModal').classList.add('open');
+    };
+
+    document.getElementById('custAuthForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('custAuthEmail').value.trim();
+      const pass = document.getElementById('custAuthPass').value;
+      try {
+        if (window.authMode === 'register') {
+          await createUserWithEmailAndPassword(auth, email, pass);
+          showToast('✅ Account created! Welcome to AZHYPE.');
+        } else {
+          await signInWithEmailAndPassword(auth, email, pass);
+          showToast('✅ Signed in successfully!');
+        }
+      } catch (err) {
+        showToast('❌ ' + err.message);
+      }
+    });
+
+    window.customerLogout = async () => {
+      await signOut(auth);
+      showToast('Logged out.');
+    };
+
+    // Firebase Realtime Data
     onValue(ref(db, 'products'), (snapshot) => {
       const data = snapshot.val();
       allProducts = data ? Object.entries(data).map(([id, val]) => ({ id, ...val })) : [];
@@ -816,7 +796,56 @@
       activePromoCodes = snapshot.val() || {};
     });
 
-    // Render Moving Model Lookbook with Interactive Blue Hotspots
+    onValue(ref(db, 'orders'), (snapshot) => {
+      const data = snapshot.val();
+      allOrders = data ? Object.entries(data).map(([id, val]) => ({ id, ...val })).reverse() : [];
+      renderCustomerOrders();
+    });
+
+    // Render Customer's Own Orders with Cancel Button
+    function renderCustomerOrders() {
+      if (!currentCustomer) return;
+      const container = document.getElementById('custOrdersList');
+      const myOrders = allOrders.filter(o => o.customerUid === currentCustomer.uid || o.customerEmail === currentCustomer.email);
+
+      if (!myOrders.length) {
+        container.innerHTML = `<p style="color:var(--muted);">You haven't placed any orders with this account yet.</p>`;
+        return;
+      }
+
+      container.innerHTML = myOrders.map(o => `
+        <div class="cust-order-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="color:var(--cyan);">Order #${o.id.slice(-5).toUpperCase()}</strong>
+            <span style="font-weight:800; color:${o.status==='Cancelled'?'var(--red)':'var(--orange)'};">${o.status}</span>
+          </div>
+          <p style="font-size:0.88rem; color:var(--muted); margin-bottom:6px;">
+            ${(o.items || []).map(i => `${i.name} [${i.nickname}] (${i.size})`).join(', ')}
+          </p>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>Total: ${o.total} EGP</strong>
+            ${o.status === 'Pending' ? `<button class="btn-pill" style="color:var(--red); border-color:var(--red);" onclick="cancelCustomerOrder('${o.id}')">Cancel Order</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.cancelCustomerOrder = async (orderId) => {
+      const order = allOrders.find(o => o.id === orderId);
+      if (!order || order.status !== 'Pending') return;
+      await update(ref(db, `orders/${orderId}`), { status: 'Cancelled' });
+
+      // Restore stock quantities back to inventory
+      for (const item of (order.items || [])) {
+        const prod = allProducts.find(p => p.id === item.id);
+        if (prod) {
+          await update(ref(db, `products/${prod.id}`), { stock: Number(prod.stock || 0) + 1 });
+        }
+      }
+      showToast('Order cancelled and stock restored.');
+    };
+
+    // Shop The Look Slider
     function renderOutfits() {
       const container = document.getElementById('lookSlidesContainer');
       const dots = document.getElementById('lookDots');
@@ -828,23 +857,13 @@
           itemsDesc: "Heavyweight Boxy Hoodie + Relaxed Sweatpants",
           hoodieId: "",
           pantsId: ""
-        },
-        {
-          title: "AZHYPE Urban Drop #02",
-          image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85",
-          price: 1750,
-          itemsDesc: "Oversized Graphic Hoodie + Cargo Joggers",
-          hoodieId: "",
-          pantsId: ""
         }
       ];
 
       container.innerHTML = items.map((outfit, idx) => `
         <div class="look-slide ${idx === 0 ? 'active' : ''}">
           <img src="${outfit.image}" alt="${outfit.title}" />
-          <!-- Clickable Blue Dot for Top Piece -->
           <div class="hotspot" style="top: 36%; left: 48%;" title="Inspect Top" onclick="handleHotspotClick('${outfit.hoodieId || ''}', '${outfit.title} - Hoodie', ${Math.round((outfit.price||1600)*0.55)})">+</div>
-          <!-- Clickable Blue Dot for Bottom Piece -->
           <div class="hotspot" style="top: 68%; left: 52%;" title="Inspect Bottom" onclick="handleHotspotClick('${outfit.pantsId || ''}', '${outfit.title} - Sweatpants', ${Math.round((outfit.price||1600)*0.45)})">+</div>
           <div class="look-overlay">
             <div>
@@ -862,7 +881,6 @@
       dots.innerHTML = items.map((_, idx) => `<div class="look-dot ${idx === 0 ? 'active' : ''}" onclick="setLookSlide(${idx})"></div>`).join('');
     }
 
-    // Clicking the Blue Dot opens the exact linked product or quick-adds the piece
     window.handleHotspotClick = (productId, fallbackName, fallbackPrice) => {
       if (productId && allProducts.some(p => p.id === productId)) {
         openProductDetail(productId);
@@ -889,7 +907,14 @@
       }
     }, 4800);
 
-    // Filter Tabs
+    // Big Category Banners Click -> Filter & Smooth Scroll
+    window.selectCategoryAndScroll = (cat) => {
+      currentCategory = cat;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-cat') === cat));
+      renderProducts();
+      document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+    };
+
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -910,11 +935,14 @@
 
       grid.innerHTML = filtered.map(p => {
         const mainImg = (p.images && p.images[0]) || 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80';
+        const outOfStock = Number(p.stock || 0) <= 0;
         return `
-          <div class="product-card">
+          <div class="product-card" style="${outOfStock ? 'opacity:0.65;' : ''}">
             <div class="product-img-wrap" onclick="openProductDetail('${p.id}')">
               ${p.nickname ? `<span class="nickname-tag">${p.nickname}</span>` : ''}
-              <span class="stock-tag">${p.stock || 0} ${i18n[currentLang].stock_left}</span>
+              <span class="stock-tag" style="${outOfStock ? 'background:#ef4444; color:#fff;' : ''}">
+                ${outOfStock ? 'SOLD OUT' : `${p.stock} ${i18n[currentLang].stock_left}`}
+              </span>
               <img src="${mainImg}" alt="${p.name}" />
             </div>
             <div class="product-info">
@@ -935,6 +963,7 @@
       if (!p) return;
       const imgs = p.images && p.images.length ? p.images : ['https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80'];
       const sizes = p.sizes && p.sizes.length ? p.sizes : ['M', 'L', 'XL'];
+      const stockNum = Number(p.stock || 0);
 
       document.getElementById('productModalContent').innerHTML = `
         <div>
@@ -950,7 +979,7 @@
 
           <p style="margin-bottom:6px;"><strong>${i18n[currentLang].quality_lbl}</strong> <span style="color:var(--muted);">${p.quality || 'Heavy Cotton'}</span></p>
           <p style="margin-bottom:6px;"><strong>${i18n[currentLang].shipping_time}</strong> <span style="color:var(--muted);">${p.shippingTime || '2-4 Business Days'}</span></p>
-          <p style="margin-bottom:12px;"><strong>${i18n[currentLang].stock_left}:</strong> <span style="color:var(--orange); font-weight:800;">${p.stock || 0}</span></p>
+          <p style="margin-bottom:12px;"><strong>${i18n[currentLang].stock_left}:</strong> <span style="color:var(--orange); font-weight:800;">${stockNum}</span></p>
 
           <label style="font-weight:800;">Select Size:</label>
           <div class="size-chips" id="modalSizes">
@@ -964,8 +993,8 @@
             </div>
           ` : ''}
 
-          <button class="btn-primary" style="width:100%; margin-top:18px;" onclick="addProductToCart('${p.id}')">
-            ${i18n[currentLang].add_to_bag}
+          <button class="btn-primary" style="width:100%; margin-top:18px;" ${stockNum <= 0 ? 'disabled' : ''} onclick="addProductToCart('${p.id}')">
+            ${stockNum <= 0 ? 'Out of Stock' : i18n[currentLang].add_to_bag}
           </button>
         </div>
       `;
@@ -983,8 +1012,18 @@
       el.classList.add('selected');
     };
 
+    // Strict Stock Limit Enforcement
     window.addProductToCart = (id) => {
       const p = allProducts.find(item => item.id === id);
+      if (!p) return;
+      const availableStock = Number(p.stock || 0);
+      const alreadyInCartCount = cart.filter(item => item.id === id).length;
+
+      if (alreadyInCartCount >= availableStock) {
+        showToast(`⚠️ Only ${availableStock} piece(s) left in stock for ${p.name}!`);
+        return;
+      }
+
       const selectedSize = document.querySelector('#modalSizes .size-chip.selected')?.textContent || 'L';
       cart.push({ id: p.id, name: p.name, nickname: p.nickname || '', size: selectedSize, price: Number(p.price) });
       saveCart();
@@ -1005,7 +1044,6 @@
     }
     saveCart();
 
-    // Right Slide-Over Cart Drawer Functions
     window.openCartDrawer = () => {
       renderDrawer();
       document.getElementById('drawerOverlay').classList.add('open');
@@ -1047,9 +1085,8 @@
       saveCart();
     };
 
-    // Open Dedicated Checkout Modal
     window.openCheckoutModal = () => {
-      if (!cart.length) return alert('Your bag is empty! Add items first.');
+      if (!cart.length) return showToast('Your bag is empty!');
       closeCartDrawer();
       appliedPromo = null;
       document.getElementById('promoCodeInput').value = '';
@@ -1080,7 +1117,6 @@
       document.getElementById('coFinalTotal').textContent = `${finalTotal} EGP`;
     }
 
-    // Apply Promo Code Logic (Checks Active Status, Expiration Date & Max Limit)
     window.applyPromoCode = () => {
       const code = document.getElementById('promoCodeInput').value.trim().toUpperCase();
       const fb = document.getElementById('promoFeedback');
@@ -1104,74 +1140,86 @@
 
       appliedPromo = promoEntry;
       fb.style.color = '#10b981';
-      fb.textContent = `Applied ${promoEntry.discountPercent}% OFF (Max discount: ${promoEntry.maxLimit} EGP)!`;
+      fb.textContent = `Applied ${promoEntry.discountPercent}% OFF (Max: ${promoEntry.maxLimit} EGP)!`;
       updateCheckoutTotals();
     };
 
     window.closeModal = (id) => document.getElementById(id).classList.remove('open');
 
-    // Submit Order -> Firebase + Silent Background Email Alert to Ali (No Customer Redirect!)
+    // Submit Order: Saves to Firebase, Deducts Stock, Clears Cart Immediately, Sends Email
     document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('confirmOrderBtn');
-      btn.textContent = 'Processing Order...';
+      btn.textContent = 'Confirming...';
       btn.disabled = true;
 
+      const customerName = document.getElementById('custName').value.trim();
+      const customerPhone = document.getElementById('custPhone').value.trim();
+      const customerAddress = document.getElementById('custAddress').value.trim();
+      const customerNotes = document.getElementById('custNotes').value.trim();
+
+      const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+      let discount = 0;
+      if (appliedPromo) {
+        const rawDiscount = Math.round(subtotal * (appliedPromo.discountPercent / 100));
+        discount = appliedPromo.maxLimit > 0 ? Math.min(rawDiscount, appliedPromo.maxLimit) : rawDiscount;
+      }
+      const total = Math.max(0, subtotal - discount);
+      const orderItemsCopy = [...cart];
+
       try {
-        const customerName = document.getElementById('custName').value.trim();
-        const customerPhone = document.getElementById('custPhone').value.trim();
-        const customerAddress = document.getElementById('custAddress').value.trim();
-        const customerNotes = document.getElementById('custNotes').value.trim();
-
-        const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
-        let discount = 0;
-        if (appliedPromo) {
-          const rawDiscount = Math.round(subtotal * (appliedPromo.discountPercent / 100));
-          discount = appliedPromo.maxLimit > 0 ? Math.min(rawDiscount, appliedPromo.maxLimit) : rawDiscount;
-        }
-        const total = Math.max(0, subtotal - discount);
-
-        const orderData = {
+        // 1. Save Order to Firebase
+        await set(push(ref(db, 'orders')), {
+          customerUid: currentCustomer ? currentCustomer.uid : 'guest',
+          customerEmail: currentCustomer ? currentCustomer.email : '',
           customerName,
           customerPhone,
           customerAddress,
           customerNotes,
           promoUsed: appliedPromo ? appliedPromo.code : 'None',
           discount,
-          items: cart,
+          items: orderItemsCopy,
           total,
           status: 'Pending',
           createdAt: new Date().toISOString()
-        };
-
-        // 1. Save to Firebase Realtime Database
-        await set(push(ref(db, 'orders')), orderData);
-
-        // 2. Automatically send email notification to Ali silently in the background
-        const itemsText = cart.map(i => `${i.name} [${i.nickname}] - Size: ${i.size} (${i.price} EGP)`).join(' | ');
-        await fetch('https://formsubmit.co/ajax/ali.khaled.lolitos@gmail.com', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            _subject: `🔥 New AZHYPE Order Waiting for Confirmation - ${customerName}`,
-            Message: `An order is waiting for confirmation from ${customerName}`,
-            Customer_Name: customerName,
-            Phone_Number: customerPhone,
-            Delivery_Address: customerAddress,
-            Order_Items: itemsText,
-            Promo_Code: appliedPromo ? `${appliedPromo.code} (-${discount} EGP)` : 'None',
-            Total_Amount: `${total} EGP`,
-            Customer_Notes: customerNotes || 'No notes'
-          })
         });
 
+        // 2. Deduct Stock in Firebase
+        for (const item of orderItemsCopy) {
+          const prod = allProducts.find(p => p.id === item.id);
+          if (prod) {
+            const newStock = Math.max(0, Number(prod.stock || 0) - 1);
+            await update(ref(db, `products/${prod.id}`), { stock: newStock });
+          }
+        }
+
+        // 3. Clear Cart & Close Checkout IMMEDIATELY so it never hangs!
         cart = [];
         appliedPromo = null;
         saveCart();
+        e.target.reset();
         closeModal('checkoutModal');
-        alert('✅ Your order has been confirmed! We will contact you shortly.');
+        showToast('✅ Order Confirmed! Thank you for shopping with AZHYPE.');
+
+        // 4. Send Instant Email Notification in Background via FormData
+        const fd = new FormData();
+        fd.append('_subject', `🔥 New AZHYPE Order Waiting for Confirmation - ${customerName}`);
+        fd.append('_captcha', 'false');
+        fd.append('Message', `An order is waiting for confirmation from ${customerName}`);
+        fd.append('Customer_Name', customerName);
+        fd.append('Phone_Number', customerPhone);
+        fd.append('Delivery_Address', customerAddress);
+        fd.append('Order_Items', orderItemsCopy.map(i => `${i.name} [${i.nickname}] (${i.size}) - ${i.price} EGP`).join(' | '));
+        fd.append('Total_Amount', `${total} EGP`);
+        fd.append('Notes', customerNotes || 'None');
+
+        fetch('https://formsubmit.co/ajax/ali.khaled.lolitos@gmail.com', {
+          method: 'POST',
+          body: fd
+        }).catch(() => {});
+
       } catch (err) {
-        alert('Order saved! Thank you for shopping with AZHYPE.');
+        showToast('❌ Error placing order: ' + err.message);
       } finally {
         btn.textContent = i18n[currentLang].place_order;
         btn.disabled = false;
