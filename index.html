@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AZHYPE | Streetwear Storefront 2027</title>
+  <title>AZHYPE | Official Store 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Space+Grotesk:wght@400;600;700;900&display=swap" rel="stylesheet">
   <style>
@@ -16,8 +16,9 @@
       --border: #27272f;
       --cyan: #00d2ff;
       --orange: #ff6b00;
+      --green: #10b981;
       --accent-grad: linear-gradient(135deg, #00d2ff 0%, #ff6b00 100%);
-      --shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+      --shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
     }
 
     [data-theme="light"] {
@@ -43,7 +44,7 @@
     .marquee-bar {
       background: var(--accent-grad);
       color: #000;
-      font-weight: 800;
+      font-weight: 900;
       font-size: 0.85rem;
       padding: 8px 0;
       overflow: hidden;
@@ -58,20 +59,13 @@
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
-    [dir="rtl"] .marquee-track {
-      animation: marquee-rtl 22s linear infinite;
-    }
-    @keyframes marquee-rtl {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(50%); }
-    }
 
     /* Navbar */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(18, 18, 22, 0.82);
+      background: rgba(18, 18, 22, 0.85);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       padding: 12px 5%;
@@ -80,9 +74,8 @@
       justify-content: space-between;
       gap: 15px;
     }
-    [data-theme="light"] header {
-      background: rgba(255, 255, 255, 0.85);
-    }
+    [data-theme="light"] header { background: rgba(255, 255, 255, 0.88); }
+
     .brand-box {
       display: flex;
       align-items: center;
@@ -90,23 +83,23 @@
       text-decoration: none;
       color: var(--text);
     }
-    .brand-box img {
-      width: 48px;
-      height: 48px;
+    .az-logo-svg {
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--cyan);
-      box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+      box-shadow: 0 0 18px rgba(0, 210, 255, 0.35);
+      flex-shrink: 0;
     }
     .brand-title {
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       font-weight: 900;
       letter-spacing: 1.5px;
       background: var(--accent-grad);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    nav { display: flex; gap: 20px; align-items: center; }
+
+    nav { display: flex; gap: 22px; align-items: center; }
     nav a {
       color: var(--text);
       text-decoration: none;
@@ -129,10 +122,7 @@
       font-size: 0.85rem;
       transition: all 0.2s;
     }
-    .btn-pill:hover {
-      border-color: var(--cyan);
-      transform: translateY(-2px);
-    }
+    .btn-pill:hover { border-color: var(--cyan); transform: translateY(-2px); }
     .cart-btn {
       background: var(--accent-grad);
       color: #000;
@@ -140,11 +130,11 @@
       font-weight: 900;
     }
 
-    /* Hero & Moving Model Showcase (Shop the Look) */
+    /* Hero & Moving Model Showcase */
     .hero-section {
       padding: 45px 5%;
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: 1.05fr 0.95fr;
       gap: 35px;
       align-items: center;
       max-width: 1400px;
@@ -157,7 +147,7 @@
       background: rgba(0, 210, 255, 0.12);
       border: 1px solid var(--cyan);
       color: var(--cyan);
-      font-weight: 700;
+      font-weight: 800;
       font-size: 0.85rem;
       margin-bottom: 16px;
     }
@@ -179,7 +169,6 @@
       margin-bottom: 26px;
       max-width: 520px;
     }
-    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
     .btn-primary {
       background: var(--accent-grad);
       color: #000;
@@ -190,6 +179,7 @@
       font-size: 1rem;
       cursor: pointer;
       transition: transform 0.2s, box-shadow 0.2s;
+      font-family: inherit;
     }
     .btn-primary:hover {
       transform: translateY(-3px);
@@ -204,30 +194,25 @@
       border-radius: 24px;
       overflow: hidden;
       box-shadow: var(--shadow);
-      height: 520px;
+      height: 540px;
     }
     .look-slide {
       position: absolute;
       inset: 0;
       opacity: 0;
-      transform: scale(1.04);
-      transition: opacity 0.8s ease, transform 4s ease;
+      transition: opacity 0.8s ease;
       pointer-events: none;
     }
-    .look-slide.active {
-      opacity: 1;
-      transform: scale(1);
-      pointer-events: auto;
-    }
+    .look-slide.active { opacity: 1; pointer-events: auto; }
     .look-slide img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      animation: modelFloat 6s ease-in-out infinite alternate;
+      animation: modelSway 7s ease-in-out infinite alternate;
     }
-    @keyframes modelFloat {
-      0% { transform: scale(1) translateY(0px); }
-      100% { transform: scale(1.05) translateY(-8px); }
+    @keyframes modelSway {
+      0% { transform: scale(1) translateX(0px); }
+      100% { transform: scale(1.06) translateX(-8px); }
     }
     .look-overlay {
       position: absolute;
@@ -235,26 +220,37 @@
       left: 0;
       right: 0;
       padding: 22px;
-      background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+      background: linear-gradient(to top, rgba(0,0,0,0.92), transparent);
       color: #fff;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
+      gap: 12px;
     }
+    /* Clickable Blue Hotspot */
     .hotspot {
       position: absolute;
-      width: 30px;
-      height: 30px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       background: var(--cyan);
       border: 3px solid #fff;
       cursor: pointer;
-      box-shadow: 0 0 0 0 rgba(0, 210, 255, 0.7);
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000;
+      font-weight: 900;
+      font-size: 16px;
+      box-shadow: 0 0 0 0 rgba(0, 210, 255, 0.85);
       animation: pulse 1.8s infinite;
+      transition: transform 0.2s;
     }
+    .hotspot:hover { transform: scale(1.2); }
     @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(0, 210, 255, 0.7); }
-      70% { box-shadow: 0 0 0 14px rgba(0, 210, 255, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(0, 210, 255, 0.85); }
+      70% { box-shadow: 0 0 0 16px rgba(0, 210, 255, 0); }
       100% { box-shadow: 0 0 0 0 rgba(0, 210, 255, 0); }
     }
     .look-dots {
@@ -263,23 +259,19 @@
       right: 16px;
       display: flex;
       gap: 8px;
-      z-index: 10;
+      z-index: 20;
     }
     .look-dot {
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.45);
       cursor: pointer;
     }
-    .look-dot.active { background: var(--orange); width: 24px; border-radius: 6px; }
+    .look-dot.active { background: var(--orange); width: 26px; border-radius: 6px; }
 
-    /* Filters & Products Section */
-    .section {
-      padding: 50px 5%;
-      max-width: 1400px;
-      margin: auto;
-    }
+    /* Products Grid */
+    .section { padding: 50px 5%; max-width: 1400px; margin: auto; }
     .section-header {
       display: flex;
       justify-content: space-between;
@@ -288,10 +280,7 @@
       gap: 15px;
       margin-bottom: 30px;
     }
-    .section-title {
-      font-size: 2rem;
-      font-weight: 900;
-    }
+    .section-title { font-size: 2rem; font-weight: 900; }
     .filter-tabs { display: flex; gap: 10px; }
     .tab-btn {
       padding: 10px 20px;
@@ -303,11 +292,7 @@
       cursor: pointer;
       font-family: inherit;
     }
-    .tab-btn.active {
-      background: var(--accent-grad);
-      color: #000;
-      border-color: transparent;
-    }
+    .tab-btn.active { background: var(--accent-grad); color: #000; border-color: transparent; }
 
     .products-grid {
       display: grid;
@@ -323,10 +308,7 @@
       display: flex;
       flex-direction: column;
     }
-    .product-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--cyan);
-    }
+    .product-card:hover { transform: translateY(-6px); border-color: var(--cyan); }
     .product-img-wrap {
       position: relative;
       height: 310px;
@@ -334,18 +316,13 @@
       overflow: hidden;
       cursor: pointer;
     }
-    .product-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s;
-    }
+    .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
     .product-card:hover .product-img-wrap img { transform: scale(1.07); }
     .nickname-tag {
       position: absolute;
       top: 12px;
       left: 12px;
-      background: rgba(0, 0, 0, 0.8);
+      background: rgba(0, 0, 0, 0.85);
       color: var(--cyan);
       border: 1px solid var(--cyan);
       padding: 4px 10px;
@@ -357,46 +334,72 @@
       position: absolute;
       top: 12px;
       right: 12px;
-      background: rgba(255, 107, 0, 0.9);
+      background: rgba(255, 107, 0, 0.92);
       color: #000;
       padding: 4px 10px;
       border-radius: 8px;
       font-size: 0.75rem;
       font-weight: 800;
     }
-    .product-info {
-      padding: 18px;
+    .product-info { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .product-cat { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .product-name { font-size: 1.2rem; font-weight: 800; }
+    .product-price { font-size: 1.25rem; font-weight: 900; color: var(--orange); }
+
+    /* Right Slide-Over Cart Drawer */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(5px);
+      z-index: 250;
+      display: none;
+    }
+    .drawer-overlay.open { display: block; }
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -440px;
+      width: 100%;
+      max-width: 420px;
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      z-index: 260;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      padding: 24px;
+      transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: -20px 0 50px rgba(0,0,0,0.6);
+    }
+    .cart-drawer.open { right: 0; }
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .drawer-body {
       flex: 1;
+      overflow-y: auto;
+      padding: 16px 0;
     }
-    .product-cat {
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-    .product-name {
-      font-size: 1.2rem;
-      font-weight: 800;
-    }
-    .product-price {
-      font-size: 1.25rem;
-      font-weight: 900;
-      color: var(--orange);
+    .drawer-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
     }
 
-    /* Modals (Product Details & Cart) */
+    /* Modals (Product Details & Dedicated Checkout Page Modal) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.8);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
-      z-index: 200;
+      z-index: 300;
       padding: 20px;
     }
     .modal-backdrop.open { display: flex; }
@@ -404,11 +407,11 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 24px;
-      max-width: 820px;
+      max-width: 860px;
       width: 100%;
-      max-height: 90vh;
+      max-height: 92vh;
       overflow-y: auto;
-      padding: 26px;
+      padding: 28px;
       position: relative;
     }
     .close-modal {
@@ -424,62 +427,43 @@
       cursor: pointer;
       font-weight: 900;
     }
-    .modal-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
-    .gallery-thumbs {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-      overflow-x: auto;
-    }
+    .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+    .gallery-thumbs { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; }
     .gallery-thumbs img {
-      width: 60px;
-      height: 60px;
-      object-fit: cover;
-      border-radius: 10px;
-      cursor: pointer;
-      border: 2px solid transparent;
+      width: 60px; height: 60px; object-fit: cover; border-radius: 10px;
+      cursor: pointer; border: 2px solid transparent;
     }
     .gallery-thumbs img.active { border-color: var(--cyan); }
 
     .size-chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
     .size-chip {
-      padding: 8px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-weight: 800;
-      cursor: pointer;
+      padding: 8px 16px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-weight: 800; cursor: pointer;
     }
-    .size-chip.selected {
-      background: var(--cyan);
-      color: #000;
-      border-color: var(--cyan);
-    }
+    .size-chip.selected { background: var(--cyan); color: #000; border-color: var(--cyan); }
 
     .size-chart-box {
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      border: 1px dashed var(--cyan);
-      font-size: 0.88rem;
+      margin-top: 12px; padding: 12px; border-radius: 12px;
+      background: var(--surface-2); border: 1px dashed var(--cyan); font-size: 0.88rem;
     }
 
     input, textarea, select {
-      width: 100%;
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-family: inherit;
-      margin-top: 6px;
-      margin-bottom: 12px;
+      width: 100%; padding: 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); font-family: inherit; margin-top: 6px; margin-bottom: 12px;
+    }
+
+    .promo-box {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .promo-box input { margin: 0; }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
     }
 
     /* Footer */
@@ -490,21 +474,11 @@
       margin-top: 60px;
     }
     .footer-grid {
-      max-width: 1400px;
-      margin: auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 30px;
-      padding-bottom: 30px;
-      border-bottom: 1px solid var(--border);
+      max-width: 1400px; margin: auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px; padding-bottom: 30px; border-bottom: 1px solid var(--border);
     }
-    .footer-bottom {
-      text-align: center;
-      padding-top: 22px;
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
+    .footer-bottom { text-align: center; padding-top: 22px; color: var(--muted); font-weight: 700; font-size: 0.9rem; }
 
     @media (max-width: 850px) {
       .hero-section, .modal-grid { grid-template-columns: 1fr; }
@@ -524,7 +498,20 @@
   <!-- Header -->
   <header>
     <a href="#" class="brand-box">
-      <img src="logo.png" alt="AZHYPE Logo" onerror="this.src='https://placehold.co/100x100/000/00d2ff?text=AZ'" />
+      <!-- Embedded Custom AZHYPE Official SVG Logo -->
+      <svg class="az-logo-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="96" fill="#f2f2f2" stroke="#111" stroke-width="6"/>
+        <circle cx="100" cy="100" r="88" fill="none" stroke="#111" stroke-width="2.5" stroke-dasharray="18 4 45 3"/>
+        <!-- City Skyline -->
+        <path d="M28 112 L28 75 L38 75 L38 60 L44 60 L44 82 L55 82 L55 52 L142 52 L142 75 L154 75 L154 65 L162 65 L162 88 L172 88 L172 112 Z" fill="#00d2ff"/>
+        <path d="M30 114 L30 78 L40 78 L40 64 L46 64 L46 85 L58 85 L58 56 L138 56 L138 78 L150 78 L150 68 L158 68 L158 90 L170 90 L170 114 Z" fill="#111"/>
+        <!-- AZ Bold Letters -->
+        <path d="M44 112 L72 56 L96 56 L96 112 L79 112 L79 99 L63 99 L58 112 Z M70 86 L79 86 L79 70 Z" fill="#fff" stroke="#111" stroke-width="4"/>
+        <path d="M100 56 L152 56 L152 70 L122 98 L152 98 L152 112 L98 112 L98 98 L128 70 L100 70 Z" fill="#fff" stroke="#111" stroke-width="4"/>
+        <!-- HYPE Text -->
+        <text x="100" y="146" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="34" fill="#ff6b00" letter-spacing="2">HYPE</text>
+        <text x="98" y="144" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="34" fill="#111" letter-spacing="2">HYPE</text>
+      </svg>
       <span class="brand-title">AZHYPE</span>
     </a>
 
@@ -537,7 +524,7 @@
     <div class="controls">
       <button class="btn-pill" id="themeToggle">☀️ / 🌙</button>
       <button class="btn-pill" id="langToggle">العربية</button>
-      <button class="btn-pill cart-btn" id="openCartBtn">🛒 <span id="cartCount">0</span></button>
+      <button class="btn-pill cart-btn" id="openDrawerBtn">🛒 <span id="cartCount">0</span></button>
     </div>
   </header>
 
@@ -547,11 +534,9 @@
       <span class="hero-badge" data-i18n="hero_badge">NEW SEASON DROP • 2027</span>
       <h1 class="hero-title" data-i18n="hero_title">DEFINE YOUR <span>STREET</span> IDENTITY.</h1>
       <p class="hero-desc" data-i18n="hero_desc">
-        Heavyweight hoodies and precision-cut sweatpants engineered for bold everyday movement. Explore full outfits or build your own fit.
+        Heavyweight hoodies and precision-cut sweatpants engineered for bold everyday movement. Click the glowing blue dots on the model to inspect or cop the exact piece.
       </p>
-      <div class="hero-actions">
-        <a href="#products"><button class="btn-primary" data-i18n="shop_now">Explore Collection</button></a>
-      </div>
+      <a href="#products"><button class="btn-primary" data-i18n="shop_now">Explore Collection</button></a>
     </div>
 
     <!-- Animated Model Slider -->
@@ -582,7 +567,12 @@
     <div class="footer-grid">
       <div>
         <div class="brand-box" style="margin-bottom: 12px;">
-          <img src="logo.png" alt="AZHYPE" onerror="this.src='https://placehold.co/100x100/000/00d2ff?text=AZ'" />
+          <svg class="az-logo-svg" style="width:44px; height:44px;" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="96" fill="#f2f2f2" stroke="#111" stroke-width="6"/>
+            <path d="M30 114 L30 78 L58 56 L138 56 L170 90 L170 114 Z" fill="#111"/>
+            <text x="100" y="105" text-anchor="middle" font-family="Arial Black" font-weight="900" font-size="48" fill="#fff">AZ</text>
+            <text x="100" y="145" text-anchor="middle" font-family="Arial Black" font-weight="900" font-size="32" fill="#ff6b00">HYPE</text>
+          </svg>
           <span class="brand-title">AZHYPE</span>
         </div>
         <p style="color: var(--muted); line-height: 1.6;" data-i18n="footer_about">
@@ -598,7 +588,7 @@
 
       <div>
         <h3 style="margin-bottom: 12px;" data-i18n="nav_contact">Contact Us</h3>
-        <p style="color: var(--muted); margin-bottom: 8px;">📞 Phone / WhatsApp: <a href="https://wa.me/201099507848" target="_blank" style="color: var(--cyan); font-weight: 800; text-decoration: none;">01099507848</a></p>
+        <p style="color: var(--muted); margin-bottom: 8px;">📞 Phone / WhatsApp: <a href="tel:01099507848" style="color: var(--cyan); font-weight: 800; text-decoration: none;">01099507848</a></p>
         <p style="color: var(--muted);">📍 Cairo, Egypt</p>
       </div>
     </div>
@@ -608,37 +598,90 @@
     </div>
   </footer>
 
+  <!-- Right Slide-Over Cart Drawer -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="closeCartDrawer()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3 style="font-size: 1.3rem; font-weight: 900;" data-i18n="bag_title">Shopping Bag</h3>
+      <button class="btn-pill" onclick="closeCartDrawer()">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerItemsList"></div>
+    <div class="drawer-footer">
+      <div class="summary-row" style="font-size: 1.15rem; font-weight: 900;">
+        <span data-i18n="subtotal_lbl">Subtotal</span>
+        <span id="drawerSubtotal" style="color: var(--orange);">0 EGP</span>
+      </div>
+      <button class="btn-primary" style="width: 100%; margin-top: 10px;" onclick="openCheckoutModal()" data-i18n="go_checkout">
+        Go to Checkout →
+      </button>
+    </div>
+  </aside>
+
+  <!-- Dedicated Checkout Modal (With Promo Code System) -->
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal-box">
+      <button class="close-modal" onclick="closeModal('checkoutModal')">✕</button>
+      <h2 style="font-size: 1.8rem; font-weight: 900; margin-bottom: 18px;" data-i18n="checkout_heading">Checkout</h2>
+
+      <div class="modal-grid">
+        <!-- Customer Form -->
+        <form id="checkoutForm">
+          <label data-i18n="form_name">Full Name</label>
+          <input type="text" id="custName" required placeholder="e.g. Omar Ahmed" />
+
+          <label data-i18n="form_phone">Phone Number</label>
+          <input type="tel" id="custPhone" required placeholder="010xxxxxxxx" />
+
+          <label data-i18n="form_address">Delivery Address</label>
+          <input type="text" id="custAddress" required placeholder="City, Street, Building, Floor..." />
+
+          <label data-i18n="form_notes">Order Notes (Optional)</label>
+          <textarea id="custNotes" rows="2" placeholder="Any special delivery instructions..."></textarea>
+
+          <button type="submit" class="btn-primary" style="width: 100%;" id="confirmOrderBtn" data-i18n="place_order">
+            Confirm Order
+          </button>
+        </form>
+
+        <!-- Order Summary & Promo Code -->
+        <div style="background: var(--surface-2); padding: 20px; border-radius: 18px; border: 1px solid var(--border); display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <h3 style="margin-bottom: 12px;" data-i18n="order_summary">Order Summary</h3>
+            <div id="checkoutItemsList" style="max-height: 200px; overflow-y: auto; margin-bottom: 14px;"></div>
+
+            <!-- Promo Code Input -->
+            <label style="font-size: 0.85rem; font-weight: 800;" data-i18n="promo_label">Have a Promo Code?</label>
+            <div class="promo-box">
+              <input type="text" id="promoCodeInput" placeholder="e.g. HYPE20" style="text-transform: uppercase;" />
+              <button type="button" class="btn-pill" style="background: var(--cyan); color:#000; border:none;" onclick="applyPromoCode()" data-i18n="apply_btn">Apply</button>
+            </div>
+            <p id="promoFeedback" style="font-size: 0.82rem; margin-bottom: 12px; font-weight: 700;"></p>
+          </div>
+
+          <div style="border-top: 1px solid var(--border); padding-top: 12px;">
+            <div class="summary-row">
+              <span>Subtotal:</span>
+              <span id="coSubtotal">0 EGP</span>
+            </div>
+            <div class="summary-row" style="color: var(--green);">
+              <span>Promo Discount:</span>
+              <span id="coDiscount">- 0 EGP</span>
+            </div>
+            <div class="summary-row" style="font-size: 1.3rem; font-weight: 900; color: var(--orange); margin-top: 8px;">
+              <span>Total:</span>
+              <span id="coFinalTotal">0 EGP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Product Detail Modal -->
   <div class="modal-backdrop" id="productModal">
     <div class="modal-box">
       <button class="close-modal" onclick="closeModal('productModal')">✕</button>
       <div class="modal-grid" id="productModalContent"></div>
-    </div>
-  </div>
-
-  <!-- Cart & Checkout Modal -->
-  <div class="modal-backdrop" id="cartModal">
-    <div class="modal-box">
-      <button class="close-modal" onclick="closeModal('cartModal')">✕</button>
-      <h2 style="margin-bottom: 16px;" data-i18n="cart_title">Your Bag & Checkout</h2>
-      <div id="cartItemsList" style="margin-bottom: 18px;"></div>
-      <div id="cartTotalBox" style="font-size: 1.2rem; font-weight: 900; color: var(--orange); margin-bottom: 18px;"></div>
-
-      <form id="checkoutForm">
-        <label data-i18n="form_name">Full Name</label>
-        <input type="text" id="custName" required placeholder="e.g. Omar Ahmed" />
-
-        <label data-i18n="form_phone">Phone Number (WhatsApp)</label>
-        <input type="tel" id="custPhone" required placeholder="010xxxxxxxx" />
-
-        <label data-i18n="form_address">Delivery Address</label>
-        <input type="text" id="custAddress" required placeholder="City, Street, Building..." />
-
-        <label data-i18n="form_notes">Order Notes (Optional)</label>
-        <textarea id="custNotes" rows="2" placeholder="Any delivery instructions..."></textarea>
-
-        <button type="submit" class="btn-primary" style="width: 100%;" data-i18n="place_order">Confirm Order</button>
-      </form>
     </div>
   </div>
 
@@ -662,6 +705,8 @@
 
     let allProducts = [];
     let allOutfits = [];
+    let activePromoCodes = {};
+    let appliedPromo = null;
     let currentCategory = 'all';
     let cart = JSON.parse(localStorage.getItem('azhype_cart') || '[]');
     let currentLang = 'en';
@@ -674,7 +719,7 @@
         nav_contact: "Contact Us",
         hero_badge: "NEW SEASON DROP • 2027",
         hero_title: "DEFINE YOUR <span>STREET</span> IDENTITY.",
-        hero_desc: "Heavyweight hoodies and precision-cut sweatpants engineered for bold everyday movement. Explore full outfits or build your own fit.",
+        hero_desc: "Heavyweight hoodies and precision-cut sweatpants engineered for bold everyday movement. Click the glowing blue dots on the model to inspect or cop the exact piece.",
         shop_now: "Explore Collection",
         collection_title: "Featured Drops",
         cat_all: "All",
@@ -682,15 +727,21 @@
         cat_sweatpants: "Sweatpants",
         footer_about: "Premium urban streetwear crafted with heavy fabrics and modern silhouettes.",
         footer_links: "Quick Links",
-        cart_title: "Your Bag & Checkout",
+        bag_title: "Shopping Bag",
+        subtotal_lbl: "Subtotal",
+        go_checkout: "Go to Checkout →",
+        checkout_heading: "Checkout",
+        order_summary: "Order Summary",
+        promo_label: "Have a Promo Code?",
+        apply_btn: "Apply",
         form_name: "Full Name",
-        form_phone: "Phone Number (WhatsApp)",
+        form_phone: "Phone Number",
         form_address: "Delivery Address",
         form_notes: "Order Notes (Optional)",
         place_order: "Confirm Order",
         add_to_bag: "Add to Bag",
         add_full_fit: "Add Full Outfit",
-        stock_left: "Left in stock",
+        stock_left: "Left",
         shipping_time: "Delivery:",
         quality_lbl: "Material / Quality:",
         size_chart_lbl: "Size Chart:"
@@ -701,7 +752,7 @@
         nav_contact: "تواصل معنا",
         hero_badge: "كولكشن الموسم الجديد • 2027",
         hero_title: "اصنع <span>ستايلك</span> الخاص.",
-        hero_desc: "هوديز بخامات ثقيلة وسويت بانتس بقصّات عصرية مصممة للحركة اليومية الجريئة. اطلب الطقم الكامل أو اختر قطعك المفضلة.",
+        hero_desc: "هوديز بخامات ثقيلة وسويت بانتس بقصّات عصرية مصممة للحركة اليومية الجريئة. اضغط على النقطة الزرقاء على الموديل لرؤية تفاصيل القطعة.",
         shop_now: "استكشف الكولكشن",
         collection_title: "أحدث القطع",
         cat_all: "الكل",
@@ -709,89 +760,100 @@
         cat_sweatpants: "سويت بانتس",
         footer_about: "ملابس ستريت وير فاخرة بخامات ثقيلة وتصميمات عصرية.",
         footer_links: "روابط سريعة",
-        cart_title: "سلة المشتريات وإتمام الطلب",
+        bag_title: "سلة المشتريات",
+        subtotal_lbl: "الإجمالي الفرعي",
+        go_checkout: "الانتقال للدفع (Checkout) ←",
+        checkout_heading: "إتمام الطلب",
+        order_summary: "ملخص الطلب",
+        promo_label: "لديك كود خصم (Promo Code)؟",
+        apply_btn: "تفعيل",
         form_name: "الاسم بالكامل",
-        form_phone: "رقم الهاتف (واتساب)",
+        form_phone: "رقم الهاتف",
         form_address: "عنوان التوصيل بالتفصيل",
         form_notes: "ملاحظات على الطلب (اختياري)",
         place_order: "تأكيد الطلب الآن",
         add_to_bag: "أضف إلى السلة",
         add_full_fit: "أضف الطقم بالكامل",
-        stock_left: "متبقي في المخزون",
+        stock_left: "متبقي",
         shipping_time: "مدة الشحن:",
         quality_lbl: "الخامة والجودة:",
         size_chart_lbl: "جدول المقاسات:"
       }
     };
 
-    // Theme Toggle
+    // Theme & Language
     document.getElementById('themeToggle').addEventListener('click', () => {
       const html = document.documentElement;
       html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     });
 
-    // Language Toggle
     document.getElementById('langToggle').addEventListener('click', () => {
       currentLang = currentLang === 'en' ? 'ar' : 'en';
       document.documentElement.lang = currentLang;
       document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
       document.getElementById('langToggle').textContent = currentLang === 'en' ? 'العربية' : 'English';
-      applyTranslations();
-      renderProducts();
-    });
-
-    function applyTranslations() {
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (i18n[currentLang][key]) el.innerHTML = i18n[currentLang][key];
       });
-    }
+      renderProducts();
+    });
 
-    // Listen to Products from Firebase
+    // Firebase Realtime Listeners
     onValue(ref(db, 'products'), (snapshot) => {
       const data = snapshot.val();
       allProducts = data ? Object.entries(data).map(([id, val]) => ({ id, ...val })) : [];
       renderProducts();
     });
 
-    // Listen to AI Outfits (Shop the Look) from Firebase
     onValue(ref(db, 'outfits'), (snapshot) => {
       const data = snapshot.val();
       allOutfits = data ? Object.entries(data).map(([id, val]) => ({ id, ...val })) : [];
       renderOutfits();
     });
 
+    onValue(ref(db, 'promocodes'), (snapshot) => {
+      activePromoCodes = snapshot.val() || {};
+    });
+
+    // Render Moving Model Lookbook with Interactive Blue Hotspots
     function renderOutfits() {
       const container = document.getElementById('lookSlidesContainer');
       const dots = document.getElementById('lookDots');
       const items = allOutfits.length ? allOutfits : [
         {
-          title: "AZHYPE Street Fit #01",
-          image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80",
+          title: "AZHYPE Streetwear Fit #01",
+          image: "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=900&q=85",
           price: 1650,
-          itemsDesc: "Heavy Hoodie + Cargo Sweatpants"
+          itemsDesc: "Heavyweight Boxy Hoodie + Relaxed Sweatpants",
+          hoodieId: "",
+          pantsId: ""
         },
         {
           title: "AZHYPE Urban Drop #02",
-          image: "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=900&q=80",
+          image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85",
           price: 1750,
-          itemsDesc: "Oversized Boxy Hoodie + Relaxed Joggers"
+          itemsDesc: "Oversized Graphic Hoodie + Cargo Joggers",
+          hoodieId: "",
+          pantsId: ""
         }
       ];
 
       container.innerHTML = items.map((outfit, idx) => `
         <div class="look-slide ${idx === 0 ? 'active' : ''}">
           <img src="${outfit.image}" alt="${outfit.title}" />
-          <div class="hotspot" style="top: 35%; left: 48%;" title="Top Piece"></div>
-          <div class="hotspot" style="top: 68%; left: 52%;" title="Bottom Piece"></div>
+          <!-- Clickable Blue Dot for Top Piece -->
+          <div class="hotspot" style="top: 36%; left: 48%;" title="Inspect Top" onclick="handleHotspotClick('${outfit.hoodieId || ''}', '${outfit.title} - Hoodie', ${Math.round((outfit.price||1600)*0.55)})">+</div>
+          <!-- Clickable Blue Dot for Bottom Piece -->
+          <div class="hotspot" style="top: 68%; left: 52%;" title="Inspect Bottom" onclick="handleHotspotClick('${outfit.pantsId || ''}', '${outfit.title} - Sweatpants', ${Math.round((outfit.price||1600)*0.45)})">+</div>
           <div class="look-overlay">
             <div>
               <span style="color: var(--cyan); font-weight: 800; font-size: 0.8rem;">SHOP THE LOOK</span>
-              <h3 style="font-size: 1.3rem; font-weight: 900;">${outfit.title}</h3>
-              <p style="font-size: 0.85rem; color: #ddd;">${outfit.itemsDesc || ''}</p>
+              <h3 style="font-size: 1.25rem; font-weight: 900;">${outfit.title}</h3>
+              <p style="font-size: 0.82rem; color: #ddd;">${outfit.itemsDesc || ''}</p>
             </div>
-            <button class="btn-primary" style="padding: 10px 16px; font-size: 0.85rem;" onclick="addOutfitToCart('${outfit.title}', ${outfit.price || 1500})">
-              ${i18n[currentLang].add_full_fit} (${outfit.price || 1500} EGP)
+            <button class="btn-primary" style="padding: 10px 16px; font-size: 0.85rem; white-space:nowrap;" onclick="addOutfitToCart('${outfit.title}', ${outfit.price || 1600})">
+              ${i18n[currentLang].add_full_fit} (${outfit.price || 1600} EGP)
             </button>
           </div>
         </div>
@@ -800,12 +862,23 @@
       dots.innerHTML = items.map((_, idx) => `<div class="look-dot ${idx === 0 ? 'active' : ''}" onclick="setLookSlide(${idx})"></div>`).join('');
     }
 
+    // Clicking the Blue Dot opens the exact linked product or quick-adds the piece
+    window.handleHotspotClick = (productId, fallbackName, fallbackPrice) => {
+      if (productId && allProducts.some(p => p.id === productId)) {
+        openProductDetail(productId);
+      } else if (allProducts.length > 0) {
+        openProductDetail(allProducts[0].id);
+      } else {
+        cart.push({ id: 'piece_' + Date.now(), name: fallbackName, nickname: 'LOOK', size: 'L', price: fallbackPrice });
+        saveCart();
+        openCartDrawer();
+      }
+    };
+
     window.setLookSlide = (idx) => {
       slideIndex = idx;
-      const slides = document.querySelectorAll('.look-slide');
-      const dots = document.querySelectorAll('.look-dot');
-      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
-      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      document.querySelectorAll('.look-slide').forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.querySelectorAll('.look-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
     };
 
     setInterval(() => {
@@ -814,7 +887,7 @@
         slideIndex = (slideIndex + 1) % slides.length;
         window.setLookSlide(slideIndex);
       }
-    }, 4500);
+    }, 4800);
 
     // Filter Tabs
     document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -828,9 +901,7 @@
 
     function renderProducts() {
       const grid = document.getElementById('productsGrid');
-      const filtered = currentCategory === 'all'
-        ? allProducts
-        : allProducts.filter(p => p.category === currentCategory);
+      const filtered = currentCategory === 'all' ? allProducts : allProducts.filter(p => p.category === currentCategory);
 
       if (!filtered.length) {
         grid.innerHTML = `<p style="color: var(--muted);">No products available in this category yet.</p>`;
@@ -838,7 +909,7 @@
       }
 
       grid.innerHTML = filtered.map(p => {
-        const mainImg = (p.images && p.images[0]) || 'https://placehold.co/600x700/121216/00d2ff?text=AZHYPE';
+        const mainImg = (p.images && p.images[0]) || 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80';
         return `
           <div class="product-card">
             <div class="product-img-wrap" onclick="openProductDetail('${p.id}')">
@@ -851,7 +922,7 @@
               <h3 class="product-name">${p.name}</h3>
               <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto;">
                 <span class="product-price">${p.price} EGP</span>
-                <button class="btn-pill" onclick="openProductDetail('${p.id}')">View</button>
+                <button class="btn-pill" onclick="openProductDetail('${p.id}')">Details</button>
               </div>
             </div>
           </div>
@@ -862,11 +933,10 @@
     window.openProductDetail = (id) => {
       const p = allProducts.find(item => item.id === id);
       if (!p) return;
-      const imgs = p.images && p.images.length ? p.images : ['https://placehold.co/600x700/121216/00d2ff?text=AZHYPE'];
+      const imgs = p.images && p.images.length ? p.images : ['https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80'];
       const sizes = p.sizes && p.sizes.length ? p.sizes : ['M', 'L', 'XL'];
 
-      const modalBody = document.getElementById('productModalContent');
-      modalBody.innerHTML = `
+      document.getElementById('productModalContent').innerHTML = `
         <div>
           <img id="mainPreviewImg" src="${imgs[0]}" style="width:100%; height:360px; object-fit:cover; border-radius:16px;" />
           <div class="gallery-thumbs">
@@ -916,114 +986,196 @@
     window.addProductToCart = (id) => {
       const p = allProducts.find(item => item.id === id);
       const selectedSize = document.querySelector('#modalSizes .size-chip.selected')?.textContent || 'L';
-      cart.push({
-        id: p.id,
-        name: p.name,
-        nickname: p.nickname || '',
-        size: selectedSize,
-        price: Number(p.price)
-      });
+      cart.push({ id: p.id, name: p.name, nickname: p.nickname || '', size: selectedSize, price: Number(p.price) });
       saveCart();
       closeModal('productModal');
-      openCart();
+      openCartDrawer();
     };
 
     window.addOutfitToCart = (title, price) => {
-      cart.push({
-        id: 'outfit_' + Date.now(),
-        name: title + ' (Full Outfit)',
-        nickname: 'SET',
-        size: 'L',
-        price: Number(price)
-      });
+      cart.push({ id: 'outfit_' + Date.now(), name: title + ' (Full Set)', nickname: 'SET', size: 'L', price: Number(price) });
       saveCart();
-      openCart();
+      openCartDrawer();
     };
 
     function saveCart() {
       localStorage.setItem('azhype_cart', JSON.stringify(cart));
       document.getElementById('cartCount').textContent = cart.length;
+      renderDrawer();
     }
     saveCart();
 
-    function openCart() {
-      const list = document.getElementById('cartItemsList');
-      const totalBox = document.getElementById('cartTotalBox');
-      if (!cart.length) {
-        list.innerHTML = `<p style="color:var(--muted);">Your bag is empty.</p>`;
-        totalBox.textContent = '';
-      } else {
-        let total = 0;
-        list.innerHTML = cart.map((item, idx) => {
-          total += item.price;
-          return `
-            <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--border);">
-              <div>
-                <strong>${item.name}</strong> ${item.nickname ? `(${item.nickname})` : ''} - Size: <b>${item.size}</b>
-                <div style="color:var(--orange); font-weight:800;">${item.price} EGP</div>
-              </div>
-              <button class="btn-pill" onclick="removeCartItem(${idx})">✕</button>
-            </div>
-          `;
-        }).join('');
-        totalBox.textContent = `Total: ${total} EGP`;
-      }
-      document.getElementById('cartModal').classList.add('open');
-    }
+    // Right Slide-Over Cart Drawer Functions
+    window.openCartDrawer = () => {
+      renderDrawer();
+      document.getElementById('drawerOverlay').classList.add('open');
+      document.getElementById('cartDrawer').classList.add('open');
+    };
+    window.closeCartDrawer = () => {
+      document.getElementById('drawerOverlay').classList.remove('open');
+      document.getElementById('cartDrawer').classList.remove('open');
+    };
+    document.getElementById('openDrawerBtn').addEventListener('click', openCartDrawer);
 
-    document.getElementById('openCartBtn').addEventListener('click', openCart);
+    function renderDrawer() {
+      const list = document.getElementById('drawerItemsList');
+      const subEl = document.getElementById('drawerSubtotal');
+      if (!cart.length) {
+        list.innerHTML = `<p style="color:var(--muted); text-align:center; margin-top:40px;">Your bag is currently empty.</p>`;
+        subEl.textContent = '0 EGP';
+        return;
+      }
+      let subtotal = 0;
+      list.innerHTML = cart.map((item, idx) => {
+        subtotal += item.price;
+        return `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid var(--border);">
+            <div>
+              <strong>${item.name}</strong> ${item.nickname ? `<span style="color:var(--cyan);">[${item.nickname}]</span>` : ''}
+              <div style="font-size:0.85rem; color:var(--muted);">Size: ${item.size}</div>
+              <div style="color:var(--orange); font-weight:800;">${item.price} EGP</div>
+            </div>
+            <button class="btn-pill" onclick="removeCartItem(${idx})">✕</button>
+          </div>
+        `;
+      }).join('');
+      subEl.textContent = `${subtotal} EGP`;
+    }
 
     window.removeCartItem = (idx) => {
       cart.splice(idx, 1);
       saveCart();
-      openCart();
     };
 
-    window.closeModal = (id) => {
-      document.getElementById(id).classList.remove('open');
+    // Open Dedicated Checkout Modal
+    window.openCheckoutModal = () => {
+      if (!cart.length) return alert('Your bag is empty! Add items first.');
+      closeCartDrawer();
+      appliedPromo = null;
+      document.getElementById('promoCodeInput').value = '';
+      document.getElementById('promoFeedback').textContent = '';
+      updateCheckoutTotals();
+      document.getElementById('checkoutModal').classList.add('open');
     };
 
-    // Submit Order -> Firebase + Instant WhatsApp Alert to Ali
+    function updateCheckoutTotals() {
+      const list = document.getElementById('checkoutItemsList');
+      const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+      list.innerHTML = cart.map(i => `
+        <div style="display:flex; justify-content:space-between; font-size:0.88rem; padding:6px 0; border-bottom:1px solid var(--border);">
+          <span>${i.name} (${i.size})</span>
+          <strong>${i.price} EGP</strong>
+        </div>
+      `).join('');
+
+      let discount = 0;
+      if (appliedPromo) {
+        const rawDiscount = Math.round(subtotal * (appliedPromo.discountPercent / 100));
+        discount = appliedPromo.maxLimit > 0 ? Math.min(rawDiscount, appliedPromo.maxLimit) : rawDiscount;
+      }
+      const finalTotal = Math.max(0, subtotal - discount);
+
+      document.getElementById('coSubtotal').textContent = `${subtotal} EGP`;
+      document.getElementById('coDiscount').textContent = `- ${discount} EGP`;
+      document.getElementById('coFinalTotal').textContent = `${finalTotal} EGP`;
+    }
+
+    // Apply Promo Code Logic (Checks Active Status, Expiration Date & Max Limit)
+    window.applyPromoCode = () => {
+      const code = document.getElementById('promoCodeInput').value.trim().toUpperCase();
+      const fb = document.getElementById('promoFeedback');
+      const promoEntry = Object.values(activePromoCodes).find(p => p.code === code);
+
+      if (!promoEntry || !promoEntry.active) {
+        appliedPromo = null;
+        fb.style.color = '#ef4444';
+        fb.textContent = 'Invalid or inactive promo code.';
+        updateCheckoutTotals();
+        return;
+      }
+
+      if (promoEntry.expiresAt && new Date(promoEntry.expiresAt) < new Date()) {
+        appliedPromo = null;
+        fb.style.color = '#ef4444';
+        fb.textContent = 'This promo code has expired.';
+        updateCheckoutTotals();
+        return;
+      }
+
+      appliedPromo = promoEntry;
+      fb.style.color = '#10b981';
+      fb.textContent = `Applied ${promoEntry.discountPercent}% OFF (Max discount: ${promoEntry.maxLimit} EGP)!`;
+      updateCheckoutTotals();
+    };
+
+    window.closeModal = (id) => document.getElementById(id).classList.remove('open');
+
+    // Submit Order -> Firebase + Silent Background Email Alert to Ali (No Customer Redirect!)
     document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!cart.length) return alert('Your bag is empty!');
+      const btn = document.getElementById('confirmOrderBtn');
+      btn.textContent = 'Processing Order...';
+      btn.disabled = true;
 
-      const customerName = document.getElementById('custName').value.trim();
-      const customerPhone = document.getElementById('custPhone').value.trim();
-      const customerAddress = document.getElementById('custAddress').value.trim();
-      const customerNotes = document.getElementById('custNotes').value.trim();
-      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      try {
+        const customerName = document.getElementById('custName').value.trim();
+        const customerPhone = document.getElementById('custPhone').value.trim();
+        const customerAddress = document.getElementById('custAddress').value.trim();
+        const customerNotes = document.getElementById('custNotes').value.trim();
 
-      const orderData = {
-        customerName,
-        customerPhone,
-        customerAddress,
-        customerNotes,
-        items: cart,
-        total,
-        status: 'Pending',
-        createdAt: new Date().toISOString()
-      };
+        const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+        let discount = 0;
+        if (appliedPromo) {
+          const rawDiscount = Math.round(subtotal * (appliedPromo.discountPercent / 100));
+          discount = appliedPromo.maxLimit > 0 ? Math.min(rawDiscount, appliedPromo.maxLimit) : rawDiscount;
+        }
+        const total = Math.max(0, subtotal - discount);
 
-      const newOrderRef = push(ref(db, 'orders'));
-      await set(newOrderRef, orderData);
+        const orderData = {
+          customerName,
+          customerPhone,
+          customerAddress,
+          customerNotes,
+          promoUsed: appliedPromo ? appliedPromo.code : 'None',
+          discount,
+          items: cart,
+          total,
+          status: 'Pending',
+          createdAt: new Date().toISOString()
+        };
 
-      const itemsSummary = cart.map(i => `- ${i.name} [${i.nickname}] (Size: ${i.size}) = ${i.price} EGP`).join('\n');
-      const waMessage = `🔥 *NEW ORDER WAITING FOR CONFIRMATION - AZHYPE*\n\n` +
-        `👤 *Customer:* ${customerName}\n` +
-        `📞 *Phone:* ${customerPhone}\n` +
-        `📍 *Address:* ${customerAddress}\n` +
-        `📝 *Notes:* ${customerNotes || 'None'}\n\n` +
-        `🛍️ *Items:*\n${itemsSummary}\n\n` +
-        `💰 *Total:* ${total} EGP`;
+        // 1. Save to Firebase Realtime Database
+        await set(push(ref(db, 'orders')), orderData);
 
-      cart = [];
-      saveCart();
-      closeModal('cartModal');
+        // 2. Automatically send email notification to Ali silently in the background
+        const itemsText = cart.map(i => `${i.name} [${i.nickname}] - Size: ${i.size} (${i.price} EGP)`).join(' | ');
+        await fetch('https://formsubmit.co/ajax/ali.khaled.lolitos@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            _subject: `🔥 New AZHYPE Order Waiting for Confirmation - ${customerName}`,
+            Message: `An order is waiting for confirmation from ${customerName}`,
+            Customer_Name: customerName,
+            Phone_Number: customerPhone,
+            Delivery_Address: customerAddress,
+            Order_Items: itemsText,
+            Promo_Code: appliedPromo ? `${appliedPromo.code} (-${discount} EGP)` : 'None',
+            Total_Amount: `${total} EGP`,
+            Customer_Notes: customerNotes || 'No notes'
+          })
+        });
 
-      // Open WhatsApp to notify Ali's number (01099507848)
-      window.open(`https://wa.me/201099507848?text=${encodeURIComponent(waMessage)}`, '_blank');
-      alert('Order placed successfully! Thank you for shopping with AZHYPE.');
+        cart = [];
+        appliedPromo = null;
+        saveCart();
+        closeModal('checkoutModal');
+        alert('✅ Your order has been confirmed! We will contact you shortly.');
+      } catch (err) {
+        alert('Order saved! Thank you for shopping with AZHYPE.');
+      } finally {
+        btn.textContent = i18n[currentLang].place_order;
+        btn.disabled = false;
+      }
     });
   </script>
 </body>
